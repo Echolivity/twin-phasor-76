@@ -95,6 +95,30 @@
    {
     "box": {
      "id": "obj-2",
+     "maxclass": "fpic",
+     "pic": "tp76ret_faceplate.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      0,
+      0,
+      200,
+      169
+     ],
+     "patching_rect": [
+      1400,
+      10,
+      200,
+      169
+     ],
+     "background": 1
+    }
+   },
+   {
+    "box": {
+     "id": "obj-3",
      "maxclass": "live.comment",
      "numinlets": 1,
      "numoutlets": 0,
@@ -122,52 +146,6 @@
       13
      ],
      "background": 1
-    }
-   },
-   {
-    "box": {
-     "id": "obj-3",
-     "maxclass": "panel",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      700,
-      0,
-      184,
-      141
-     ],
-     "presentation": 1,
-     "presentation_rect": [
-      8,
-      24,
-      184,
-      141
-     ],
-     "mode": 0,
-     "bgcolor": [
-      0.137,
-      0.145,
-      0.161,
-      1.0
-     ],
-     "border": 1,
-     "rounded": 6,
-     "background": 1,
-     "bordercolor": [
-      0.18,
-      0.192,
-      0.212,
-      1.0
-     ],
-     "bgfillcolor": {
-      "type": "color",
-      "color": [
-       0.137,
-       0.145,
-       0.161,
-       1.0
-      ]
-     }
     }
    },
    {
@@ -557,6 +535,29 @@
    },
    {
     "box": {
+     "id": "obj-20",
+     "maxclass": "fpic",
+     "pic": "tp76ret_knob_k28.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      26.0,
+      79.0,
+      28,
+      28
+     ],
+     "patching_rect": [
+      1400,
+      500,
+      28,
+      28
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "obj-17",
      "maxclass": "live.dial",
      "varname": "Return Level",
@@ -583,7 +584,7 @@
      "appearance": 0,
      "showname": 1,
      "shownumber": 1,
-     "triangle": 1,
+     "triangle": 0,
      "saved_attribute_attributes": {
       "valueof": {
        "parameter_longname": "Return Level",
@@ -601,16 +602,16 @@
       }
      },
      "activedialcolor": [
-      0.78,
-      0.796,
-      0.82,
-      1.0
+      0,
+      0,
+      0,
+      0
      ],
      "activeneedlecolor": [
-      0.922,
-      0.922,
-      0.91,
-      1.0
+      0,
+      0,
+      0,
+      0
      ],
      "focusbordercolor": [
       0.78,
@@ -619,16 +620,16 @@
       1.0
      ],
      "dialcolor": [
-      0.227,
-      0.239,
-      0.263,
-      1.0
+      0,
+      0,
+      0,
+      0
      ],
      "needlecolor": [
-      0.922,
-      0.922,
-      0.91,
-      1.0
+      0,
+      0,
+      0,
+      0
      ],
      "textcolor": [
       0.922,
@@ -638,6 +639,46 @@
      ],
      "fontname": "Ableton Sans Medium",
      "fontsize": 9.0
+    }
+   },
+   {
+    "box": {
+     "id": "obj-21",
+     "maxclass": "newobj",
+     "fontname": "Arial Bold",
+     "fontsize": 10.0,
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1460,
+      500,
+      300,
+      22
+     ],
+     "text": "expr -int(max(0., min(1., ($f1 - -70) / 82)) * 100. + 0.5) * 28",
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "obj-22",
+     "maxclass": "newobj",
+     "fontname": "Arial Bold",
+     "fontsize": 10.0,
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1780,
+      500,
+      110,
+      22
+     ],
+     "text": "prepend offset 0",
+     "outlettype": [
+      ""
+     ]
     }
    },
    {
@@ -739,7 +780,7 @@
    },
    {
     "box": {
-     "id": "obj-20",
+     "id": "obj-23",
      "maxclass": "live.comment",
      "numinlets": 1,
      "numoutlets": 0,
@@ -771,7 +812,7 @@
    },
    {
     "box": {
-     "id": "obj-21",
+     "id": "obj-24",
      "maxclass": "live.comment",
      "numinlets": 1,
      "numoutlets": 0,
@@ -803,7 +844,7 @@
    },
    {
     "box": {
-     "id": "obj-22",
+     "id": "obj-25",
      "maxclass": "newobj",
      "fontname": "Arial Bold",
      "fontsize": 10.0,
@@ -823,7 +864,7 @@
    },
    {
     "box": {
-     "id": "obj-23",
+     "id": "obj-26",
      "maxclass": "newobj",
      "fontname": "Arial Bold",
      "fontsize": 10.0,
@@ -843,7 +884,7 @@
    },
    {
     "box": {
-     "id": "obj-24",
+     "id": "obj-27",
      "maxclass": "newobj",
      "fontname": "Arial Bold",
      "fontsize": 10.0,
@@ -864,7 +905,7 @@
    },
    {
     "box": {
-     "id": "obj-25",
+     "id": "obj-28",
      "maxclass": "newobj",
      "fontname": "Arial Bold",
      "fontsize": 10.0,
@@ -884,7 +925,7 @@
    },
    {
     "box": {
-     "id": "obj-26",
+     "id": "obj-29",
      "maxclass": "newobj",
      "fontname": "Arial Bold",
      "fontsize": 10.0,
@@ -904,7 +945,7 @@
    },
    {
     "box": {
-     "id": "obj-27",
+     "id": "obj-30",
      "maxclass": "newobj",
      "fontname": "Arial Bold",
      "fontsize": 10.0,
@@ -924,7 +965,7 @@
    },
    {
     "box": {
-     "id": "obj-28",
+     "id": "obj-31",
      "maxclass": "newobj",
      "fontname": "Arial Bold",
      "fontsize": 10.0,
@@ -1071,6 +1112,18 @@
       0
      ],
      "destination": [
+      "obj-21",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-21",
+      0
+     ],
+     "destination": [
       "obj-22",
       0
      ]
@@ -1083,6 +1136,30 @@
       0
      ],
      "destination": [
+      "obj-20",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-17",
+      0
+     ],
+     "destination": [
+      "obj-25",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-25",
+      0
+     ],
+     "destination": [
       "obj-10",
       1
      ]
@@ -1091,7 +1168,7 @@
    {
     "patchline": {
      "source": [
-      "obj-22",
+      "obj-25",
       0
      ],
      "destination": [
@@ -1131,42 +1208,6 @@
       0
      ],
      "destination": [
-      "obj-23",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-23",
-      0
-     ],
-     "destination": [
-      "obj-24",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-24",
-      0
-     ],
-     "destination": [
-      "obj-25",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-24",
-      1
-     ],
-     "destination": [
       "obj-26",
       0
      ]
@@ -1175,7 +1216,7 @@
    {
     "patchline": {
      "source": [
-      "obj-25",
+      "obj-26",
       0
      ],
      "destination": [
@@ -1187,7 +1228,7 @@
    {
     "patchline": {
      "source": [
-      "obj-26",
+      "obj-27",
       0
      ],
      "destination": [
@@ -1200,6 +1241,42 @@
     "patchline": {
      "source": [
       "obj-27",
+      1
+     ],
+     "destination": [
+      "obj-29",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-28",
+      0
+     ],
+     "destination": [
+      "obj-30",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-29",
+      0
+     ],
+     "destination": [
+      "obj-31",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-30",
       0
      ],
      "destination": [
@@ -1211,7 +1288,7 @@
    {
     "patchline": {
      "source": [
-      "obj-28",
+      "obj-31",
       0
      ],
      "destination": [
@@ -1221,7 +1298,28 @@
     }
    }
   ],
-  "dependency_cache": [],
+  "dependency_cache": [
+   {
+    "name": "tp76ret_faceplate.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tp76ret_knob_k28.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tp76ret_faceplate@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tp76ret_knob_k28@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   }
+  ],
   "latency": 0,
   "project": {
    "version": 1,

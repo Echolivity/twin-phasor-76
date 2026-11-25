@@ -76,7 +76,8 @@ for l in M["lines"]:
 issues, mapped = [], set()
 for bid, b in box.items():
     t = b.get("text", "")
-    if not t.startswith("prepend ") or t in ("prepend set", "prepend bgfillcolor"):
+    # "prepend offset 0" drives the hardware panel's knob images, not a gen Param
+    if not t.startswith("prepend ") or t in ("prepend set", "prepend bgfillcolor", "prepend offset 0"):
         continue
     param = t.split()[1]
     mapped.add(param)
@@ -203,6 +204,35 @@ for k in range(3):
 ok = len(flows) == 3 and sum(1 for f in flows if not bx[f].get("hidden")) == 1 and \
     all(sum(1 for f in flows if (k, "hidden 0") in reach[f]) == 1 and sum(1 for f in flows if (k, "hidden 1") in reach[f]) == 2 for k in range(3))
 rec("B16", "routing readout: 3 lines, one visible by default, each B Input value shows one and hides two", ok, f"{len(flows)} lines")
+
+# --- B17 hardware panel: image knob under every dial, faceplate behind everything --------------
+for name, P in devs.items():
+    bx = {b["box"]["id"]: b["box"] for b in P["boxes"]}
+    order = [b["box"]["id"] for b in P["boxes"]]
+    up = {}
+    for l in P["lines"]:
+        up.setdefault(tuple(l["patchline"]["destination"]), []).append(l["patchline"]["source"][0])
+    issues = []
+    face = [b for b in bx.values() if b["maxclass"] == "fpic" and b.get("background") == 1]
+    if len(face) != 1 or face[0]["presentation_rect"][:2] != [0, 0]:
+        issues.append("faceplate")
+    for d in [b for b in bx.values() if b["maxclass"] == "live.dial"]:
+        pics = [b for b in bx.values() if b["maxclass"] == "fpic" and (b["id"], 0) in up
+                and bx[up[(b["id"], 0)][0]].get("text") == "prepend offset 0"
+                and up[(up[(b["id"], 0)][0], 0)][0] in bx
+                and up.get((up[(up[(b["id"], 0)][0], 0)][0], 0), [None])[0] == d["id"]]
+        if len(pics) != 1:
+            issues.append(f"{d['varname']}: no image"); continue
+        k, dr = pics[0]["presentation_rect"], d["presentation_rect"]
+        if not (abs(k[0] + k[2] / 2 - dr[0] - dr[2] / 2) < 0.11 and order.index(pics[0]["id"]) < order.index(d["id"])
+                and d["dialcolor"] == [0, 0, 0, 0]):
+            issues.append(f"{d['varname']}: placement/order/colour")
+    for b in [b for b in bx.values() if b["maxclass"] == "fpic"]:
+        for n in (b["pic"], b["pic"].replace(".png", "@2x.png")):
+            if not (ROOT / n).exists():
+                issues.append(f"missing {n}")
+    rec("B17", f"{name}: hardware panel, image knob under every dial (drawn first, driven by it), images present",
+        not issues, "; ".join(issues) or "ok")
 
 failed = [r for r in results if r["status"] == "FAIL"]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
