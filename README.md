@@ -65,6 +65,7 @@ It brings the character of that classic machine into Max for Live, while keeping
    `User Library/Presets/Audio Effects/Max Audio Effect/`
 2. Drop **Twin Phasor 76** onto an audio track.
 3. Optionally install `Twin Phasor Return.amxd` if you need the legacy send/return workflow.
+4. Keep the `tp76_*.png` and `tp76ret_*.png` panel images in the same folder as the .amxd files (Freeze in Max stores them inside the device).
 
 If Live refuses the `.amxd`, open the matching `.maxpat` in Max and save it as a Max Audio Effect.
 

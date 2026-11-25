@@ -20,7 +20,8 @@ for i in P["parameters"]:
     # follow the wiring to the gen~ parameter
     chain, cur, scale = [], i, ""
     for _ in range(4):
-        nxt = [d for d in src.get(cur, []) if bx[d]["maxclass"] == "newobj"]
+        nxt = [d for d in src.get(cur, []) if bx[d]["maxclass"] == "newobj"
+               and not bx[d]["text"].startswith(("prepend offset", "expr -int("))]  # skip the image-knob driver
         if not nxt:
             break
         cur = nxt[0]; t = bx[cur]["text"]

@@ -76,7 +76,8 @@ for l in M["lines"]:
 issues, mapped = [], set()
 for bid, b in box.items():
     t = b.get("text", "")
-    if not t.startswith("prepend ") or t in ("prepend set", "prepend bgfillcolor"):
+    # "prepend offset 0" drives the hardware panel's knob images, not a gen Param
+    if not t.startswith("prepend ") or t in ("prepend set", "prepend bgfillcolor", "prepend offset 0"):
         continue
     param = t.split()[1]
     mapped.add(param)
@@ -226,7 +227,8 @@ gen_sets = []
 def gen_of(cid):
     cur, scale, inv = cid, 1.0, False
     for _ in range(4):
-        nxt = [d for o, d in outs.get(cur, []) if bx[d]["maxclass"] == "newobj"]
+        nxt = [d for o, d in outs.get(cur, []) if bx[d]["maxclass"] == "newobj"
+               and not bx[d]["text"].startswith(("prepend offset", "expr -int("))]  # skip the image-knob driver
         if not nxt: return None
         cur = nxt[0]; t = bx[cur]["text"]
         if t.startswith("* "): scale = float(t[2:])
@@ -250,6 +252,35 @@ for m in sorted(msgs, key=lambda b: b["patching_rect"][0]):
 (ROOT / "tests" / "build" / "presets_gen.json").write_text(json.dumps([[n, g] for (n, _), g in zip(PRESETS, gen_sets)]))
 rec("B17", f"Starting points menu: non-parameter, {len(PRESETS)} complete in-range presets, Route/Bus untouched", not issues,
     "; ".join(issues[:5]) or f"{len(order)} controls per preset")
+
+# --- B18 hardware panel: image knob under every dial, faceplate behind everything --------------
+for name, P in devs.items():
+    bx = {b["box"]["id"]: b["box"] for b in P["boxes"]}
+    order = [b["box"]["id"] for b in P["boxes"]]
+    up = {}
+    for l in P["lines"]:
+        up.setdefault(tuple(l["patchline"]["destination"]), []).append(l["patchline"]["source"][0])
+    issues = []
+    face = [b for b in bx.values() if b["maxclass"] == "fpic" and b.get("background") == 1]
+    if len(face) != 1 or face[0]["presentation_rect"][:2] != [0, 0]:
+        issues.append("faceplate")
+    for d in [b for b in bx.values() if b["maxclass"] == "live.dial"]:
+        pics = [b for b in bx.values() if b["maxclass"] == "fpic" and (b["id"], 0) in up
+                and bx[up[(b["id"], 0)][0]].get("text") == "prepend offset 0"
+                and up[(up[(b["id"], 0)][0], 0)][0] in bx
+                and up.get((up[(up[(b["id"], 0)][0], 0)][0], 0), [None])[0] == d["id"]]
+        if len(pics) != 1:
+            issues.append(f"{d['varname']}: no image"); continue
+        k, dr = pics[0]["presentation_rect"], d["presentation_rect"]
+        if not (abs(k[0] + k[2] / 2 - dr[0] - dr[2] / 2) < 0.11 and order.index(pics[0]["id"]) < order.index(d["id"])
+                and d["dialcolor"] == [0, 0, 0, 0]):
+            issues.append(f"{d['varname']}: placement/order/colour")
+    for b in [b for b in bx.values() if b["maxclass"] == "fpic"]:
+        for n in (b["pic"], b["pic"].replace(".png", "@2x.png")):
+            if not (ROOT / n).exists():
+                issues.append(f"missing {n}")
+    rec("B18", f"{name}: hardware panel, image knob under every dial (drawn first, driven by it), images present",
+        not issues, "; ".join(issues) or "ok")
 
 failed = [r for r in results if r["status"] == "FAIL"]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")

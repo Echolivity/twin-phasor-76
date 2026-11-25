@@ -117,6 +117,7 @@ from m4l_builder.objects import newobj, patchline
 from m4l_builder import ui
 from m4l_builder.constants import AUDIO_EFFECT
 import gen_dsp
+import hwpanel
 
 # ---------------- palette ----------------
 # UI redesign (2026-11-18): graphite body, functional accents. The S3 Bi-Phase palette is kept
@@ -142,6 +143,27 @@ else:
     ON_N_INK = h("#ebebe8")
     ON_INK = h("#141517")
 TRACK = h("#3a3d43")       # unlit part of dial arcs
+# Hardware-replica panel (graphite theme): rendered brushed-graphite faceplate with engraved
+# section frames and image knobs under the transparent live.dial graphics. Images
+# (tp76_*.png, 1x and @2x) are rendered by src/render_panel.py next to the devices.
+HW = THEME == "graphite"
+SPEC = {"prefix": "tp76_", "W": 1144, "H": 169, "screws": False, "knobs": {}, "frames": [],
+        "knob_boxes": {}, "finish": {"base": (40, 42, 46), "texture": "brushed", "legend": (235, 235, 232),
+                                     "rule": (70, 74, 80)}}
+RSPEC = {"prefix": "tp76ret_", "W": 200, "H": 169, "screws": False, "knobs": {}, "frames": [],
+         "knob_boxes": {}, "finish": dict(SPEC["finish"])}
+CUR = [SPEC]              # spec of the device being built
+
+
+def hw_knob(d, x, y, w, h_, mn, mx, exp, key):
+    """image knob centred between a live.dial's name and value; returns the fpic id
+    (added before the dial by the caller's ordering helper)."""
+    spec = CUR[0]
+    box = int(max(22, min(w - 4, h_ - 26))) // 2 * 2
+    kind = f"k{box}"
+    spec["knob_boxes"][kind] = box
+    spec["knobs"][key] = {"cx": x + w / 2, "cy": y + h_ / 2 + 2, "kind": kind, "scale": "none"}
+    return box
 CLEAR = [0, 0, 0, 0]
 FONT, FONT_B = "Ableton Sans Medium", "Ableton Sans Bold"
 
@@ -253,9 +275,34 @@ def label(x, y, w, text, size=8.5, just=0, color=None, bold=False):
 
 
 def section(x, w, title, acc):
-    rect(x, TOP, w, BOT - TOP, SECTION, r=6, border=SECTION_LINE)
+    if HW:
+        CUR[0]["frames"].append((x, TOP, w, BOT - TOP))
+    else:
+        rect(x, TOP, w, BOT - TOP, SECTION, r=6, border=SECTION_LINE)
     rect(x + 8, TOP + 7, 3, 11, acc, r=1)
     label(x + 15, TOP + 5, w - 20, title, size=10, color=INK, bold=True)
+
+
+def image_under(d, x, y, w, h_, mn, mx, exp, key):
+    """hardware panel: insert an image knob just before dial d and make d's knob graphics
+    transparent (name and value stay); the dial's output drives the image frame."""
+    box = hw_knob(d, x, y, w, h_, mn, mx, exp, key)
+    spec = CUR[0]
+    pic_box = {"box": hwpanel.fpic_box(nid("kp"), hwpanel.image_name(spec, "knob", key),
+                                       hwpanel.rect(spec, "knob", key), (1400, _py[0]))}
+    i = [k for k, b in enumerate(boxes) if b["box"]["id"] == d][0]
+    boxes.insert(i, pic_box)
+    for b in boxes:
+        if b["box"]["id"] == d:
+            for c in ("activedialcolor", "dialcolor", "needlecolor", "activeneedlecolor"):
+                b["box"][c] = CLEAR
+            b["box"]["triangle"] = 0
+    fr = add(newobj(nid("kf"), "expr " + hwpanel.knob_frame_expr(box, mn, mx, exp), numinlets=1, numoutlets=1,
+                    outlettype=[""], patching_rect=[1460, _py[0], 300, 22]))
+    of = add(newobj(nid("ko"), "prepend offset 0", numinlets=1, numoutlets=1, outlettype=[""],
+                    patching_rect=[1780, _py[0], 110, 22]))
+    _py[0] += 26
+    line(d, 0, fr, 0); line(fr, 0, of, 0); line(of, 0, pic_box["box"]["id"], 0)
 
 
 def dial(x, y, var, short, mn, mx, init, unit, param, scale=None, exp=1.0, w=46, h=50, acc=None, tip=""):
@@ -263,6 +310,8 @@ def dial(x, y, var, short, mn, mx, init, unit, param, scale=None, exp=1.0, w=46,
                     unitstyle=unit, parameter_exponent=exp, activedialcolor=acc or ACC_N, dialcolor=TRACK,
                     needlecolor=INK, activeneedlecolor=INK, textcolor=INK, focusbordercolor=acc or ACC_N,
                     fontname=FONT, fontsize=9.0, annotation=tip, annotation_name=var))
+    if HW:
+        image_under(d, x, y, w, h, mn, mx, exp, var)
     to_gen(d, param, scale)
     return d
 
@@ -321,6 +370,10 @@ def led(x, y, gen_outlet, acc):
 
 TOP, BOT = 24, 165
 add(ui.panel("bg_face", [0, 0, W, H], bgcolor=FACE_DARK, bgfillcolor=fill(FACE_DARK)))
+if HW:
+    boxes[-1]["box"]["background"] = 1          # fallback backing, covered by the faceplate
+    label(300, 70, 600, "Panel images not found: keep the tp76_*.png files next to the .amxd, or Freeze the device in Max.", 9)
+    deco({"box": hwpanel.fpic_box("hw_face", hwpanel.image_name(SPEC, "faceplate"), [0, 0, W, H], (1400, 10))})
 boxes[-1]["box"]["background"] = 1
 # header strip
 label(10, 4, 140, "TWIN PHASOR 76", size=11, color=INK, bold=True)
@@ -535,8 +588,16 @@ for i, ln in enumerate(order):
     line(up, i, ctl[ln][0], 0)
 (OUTDIR / "src_presets_values.json").write_text(json.dumps(PRESET_VALUES, indent=1)) if "--dump-presets" in sys.argv else None
 
+def add_deps(patch):
+    pics = sorted({b["box"]["pic"] for b in patch["patcher"]["boxes"] if b["box"]["maxclass"] == "fpic"})
+    if pics:
+        patch["patcher"]["dependency_cache"] = [{"name": n, "type": "PNG", "implicit": 1} for n in pics] + \
+            [{"name": n.replace(".png", "@2x.png"), "type": "PNG", "implicit": 1} for n in pics]
+
+
 patch = build_patcher(boxes, lines, name="Twin Phasor 76", width=W, height=H)
 patch["patcher"]["description"] = "Dual 6-stage optical phasor modelled on the 1975 Bi-Phase circuit, with switchable vintage quirks."
+add_deps(patch)
 stamp(patch)
 (OUTDIR / "Twin Phasor 76.amxd").write_bytes(build_amxd(patch, AUDIO_EFFECT))
 (OUTDIR / "Twin Phasor 76.maxpat").write_text(json.dumps(patch, indent=1))
@@ -546,6 +607,9 @@ boxes, lines = [], []
 _py[0] = 500
 RW = 200
 deco(ui.panel("bg_face", [0, 0, RW, H], bgcolor=FACE_DARK, bgfillcolor=fill(FACE_DARK)))
+if HW:
+    CUR[0] = RSPEC
+    deco({"box": hwpanel.fpic_box("hw_face", hwpanel.image_name(RSPEC, "faceplate"), [0, 0, RW, H], (1400, 10))})
 label(10, 4, 180, "TWIN PHASOR RETURN", size=11, color=INK, bold=True)
 group(8, RW - 16, "LEGACY BUS")
 PIN = add(newobj("plugin", "plugin~", numinlets=1, numoutlets=2, outlettype=["signal", "signal"], patching_rect=[30, 250, 60, 22]))
@@ -568,6 +632,8 @@ rb = add(ui.menu("rbus", "Return Bus", [50, 45, 70, 15], options=[f"Bus {i}" for
 set_init(rb, 0)
 lv = add(ui.dial("rlvl", "Return Level", [14, 64, 52, 54], min_val=-70, max_val=12, initial=0, shortname="Level",
                  unitstyle=4, **DIAL_STYLE))
+if HW:
+    image_under(lv, 14, 64, 52, 54, -70, 12, 1.0, "Return Level")
 th = add(ui.live_text("rthru", "Track Thru", [76, 82, 108, 18], text_off="TRACK INPUT OFF", text_on="TRACK INPUT ON",
                       shortname="Thru", bgcolor=BLACK, bgoncolor=SILVER, textcolor=LEGEND, textoncolor=BLACK,
                       activebgcolor=BLACK, activebgoncolor=SILVER, activetextcolor=LEGEND, activetextoncolor=BLACK,
@@ -588,6 +654,7 @@ line(rb, 0, p1, 0); line(p1, 0, tt, 0); line(tt, 0, fl, 0); line(tt, 1, fr, 0)
 line(fl, 0, sl, 0); line(fr, 0, sr_, 0); line(sl, 0, RL, 0); line(sr_, 0, RR, 0)
 patch = build_patcher(boxes, lines, name="Twin Phasor Return", width=RW, height=H)
 DEV_NAME[0] = "Twin Phasor Return"
+add_deps(patch)
 stamp(patch)
 (OUTDIR / "Twin Phasor Return.amxd").write_bytes(build_amxd(patch, AUDIO_EFFECT))
 (OUTDIR / "Twin Phasor Return.maxpat").write_text(json.dumps(patch, indent=1))

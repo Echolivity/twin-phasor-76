@@ -1,5 +1,10 @@
 # Changelog: Twin Phasor 76
 
+## Hardware-replica panel (2026-12-03, untested in Live)
+- Graphite theme: rendered brushed-graphite faceplate with engraved section frames; every dial is an image knob (black, spun-aluminium cap) under the transparent live.dial graphics, whose names and values still show. The A/B colour coding, tabs, buttons, menus and readouts are unchanged; so are DSP, parameters, ids and banks.
+- Images `tp76_*.png` / `tp76ret_*.png` (1x and @2x) are rendered by `src/render_panel.py` with the shared `src/hwpanel.py` and sit next to the devices. `--theme classic` builds are unchanged.
+- Tests: B8 ignores the image-offset messages; new B18 checks the image knob under every dial. 25/25 build, 31/31 DSP.
+
 ## v0.9.0-beta (2026-11-27)
 - **Starting points menu** in the header: 9 presets from the README's starting points. A plain menu that sets the existing controls, so there are no new parameters and saved sets are unaffected. Tests B17 (complete, in-range values) and T18 (every preset renders finite and below 0 dBFS).
 - Licensed under GPL-3.0.
