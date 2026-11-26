@@ -8,6 +8,9 @@
   <p>
     <em>Inspired by the 1975 Bi-Phase and the dub experiments of the Black Ark.</em>
   </p>
+  <p>
+    <img src="https://img.shields.io/badge/license-GPL--3.0-3750a9" alt="License: GPL-3.0">
+  </p>
 </div>
 
 ---
@@ -200,6 +203,10 @@ Known limitations:
 - The legacy Return device relies on unsupported `send~`/`receive~`.
 
 Twin Phasor 76 is a **circuit-informed model, not a hardware clone**. It is not affiliated with or endorsed by Musitronics, Mu-Tron, or the estate of Lee "Scratch" Perry; those names are used only to describe the historical reference.
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE). This covers the device, source, tests and documentation. The `reference/faiseur-cc0/` schematics are third-party material released under CC0.
 
 For implementation details and project status, see [`ENGINEERING.md`](ENGINEERING.md), [`docs/SPRINT_REPORT.md`](docs/SPRINT_REPORT.md), [`docs/OWNER_TESTS.md`](docs/OWNER_TESTS.md), and [`CHANGELOG.md`](CHANGELOG.md).
 
