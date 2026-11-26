@@ -1,5 +1,9 @@
 # Changelog: Twin Phasor 76
 
+## v0.9.0-beta (2026-11-27)
+- **Starting points menu** in the header: 9 presets from the README's starting points. A plain menu that sets the existing controls, so there are no new parameters and saved sets are unaffected. Tests B17 (complete, in-range values) and T18 (every preset renders finite and below 0 dBFS).
+- Licensed under GPL-3.0.
+
 ## UI redesign (2026-11-18, branch `ui-redesign`, untested in Live)
 - New graphite interface: blue for Phasor A, amber for Phasor B, neutral for shared controls; larger primary dials; sections regrouped as Phasor A · Modulation · Phasor B · Output · Character; a header readout that follows B Input; Info View descriptions on every control.
 - The original Bi-Phase colours remain available as `--theme classic`.

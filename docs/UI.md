@@ -17,7 +17,7 @@ These images are approximate renders from the build data (`tests/preview_layout.
 
 | Area | What's there |
 |---|---|
-| Header | Name and identity; **SIGNAL** readout that follows B Input (parallel / series / separate) |
+| Header | Name and identity; **Starting points** menu (sets the controls, not a parameter); **SIGNAL** readout that follows B Input (parallel / series / separate) |
 | Phasor A (blue) | On/off with sweep lamp, Depth and Feedback (large), Sweep source |
 | Modulation (neutral) | Gen 1 (Rate, Shape, Rate source), Gen 2 (Rate, Shape), Pedal, Envelope (Amount, Attack, Release, UP/DOWN) |
 | Phasor B (amber) | On/off with sweep lamp, Depth and Feedback (large), Sweep Sync, Input, Sweep source |

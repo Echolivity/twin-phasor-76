@@ -122,6 +122,8 @@ This uses Live's own delay-compensated routing. The legacy **Twin Phasor Return*
 
 ## Play it
 
+**Starting points menu** (header, top of the device): Init · Black Ark wash · Stereo swirl (REV) · Rotating swirl (QUAD) · Skank that reacts (ENV) · Two-speed · Echo-like square · Pedal wah · Clean modern. Picking one sets the controls; Route and Bus are left alone. It's a shortcut, not a preset slot: save your own versions with Live's preset button.
+
 ### Black Ark wash
 `B Input: OUT A` · `Out Mode: Out B (mono)` · Both phasors on Gen 1 · `NORM` · Feedback 0
 

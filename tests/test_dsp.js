@@ -321,6 +321,22 @@ const MAT = require(path.join(__dirname, 'material.js'));
   rec('T17b', 'ENV attack/release set response time; release 63% point = 2x release setting (sqrt law) within 15%', r2 > 3 * r1 && Math.abs(f1 / 200 - 1) < 0.15 && Math.abs(f2 / 2000 - 1) < 0.15, `att 5/rel 100 -> ${r1.toFixed(1)}/${f1.toFixed(0)} ms; att 50/rel 1000 -> ${r2.toFixed(1)}/${f2.toFixed(0)} ms`);
 }
 
+// T18 every Starting point preset renders finite and within its theoretical gain bound (from tests/build/presets_gen.json)
+{
+  const fs = require('fs'), pf = path.join(__dirname, 'build', 'presets_gen.json');
+  if (!fs.existsSync(pf)) rec('T18', 'Starting point presets render cleanly', false, 'presets_gen.json missing: run tests/test_build.py first');
+  else {
+    const sets = JSON.parse(fs.readFileSync(pf)), x = MAT.dubChord(3), y = MAT.percLoop(3), bad = [], rows = [];
+    for (const [name, g] of sets) {
+      const o = D.run(g, x, y, SR); let pk = 0, fin = true;
+      for (let ch = 0; ch < 2; ch++) for (const v of o[ch]) { if (!Number.isFinite(v)) fin = false; pk = Math.max(pk, Math.abs(v)); }
+      if (!fin || pk > 1.0) bad.push(`${name}: ${fin ? db(pk).toFixed(1) + ' dBFS' : 'non-finite'}`);
+      rows.push(`${name} ${db(pk).toFixed(1)}`);
+    }
+    rec('T18', `all ${sets.length} Starting point presets finite and below 0 dBFS on test material`, bad.length === 0, bad.length ? bad.join('; ') : 'peaks (dBFS): ' + rows.join(', '));
+  }
+}
+
 const failed = results.filter(r => r.status === 'FAIL');
 console.log(`\n${results.length - failed.length}/${results.length} passed`);
 const ji = process.argv.indexOf('--json');

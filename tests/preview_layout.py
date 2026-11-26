@@ -99,6 +99,10 @@ for b in order:
             xx = x + i * w / n; sel = i == on
             d.rectangle([xx, y, xx + w / n - 1, y + h], fill=col(b["bgoncolor"] if sel else b["bgcolor"]), outline=col(b["bordercolor"]))
             text_c(xx + w / n / 2, y + (h - 16) / 2, o, col(b["textoncolor"] if sel else b["textcolor"]), F(16, True))
+    elif mc == "umenu":
+        d.rounded_rectangle([x, y, x + w, y + h], radius=5, fill=col(b["bgcolor"]), outline=(80, 84, 92))
+        d.text((x + 6, y + (h - 16) / 2), b["items"][0], fill=col(b["textcolor"]), font=F(16))
+        d.polygon([(x + w - 14, y + h / 2 - 3), (x + w - 6, y + h / 2 - 3), (x + w - 10, y + h / 2 + 3)], fill=col(b["color"]))
     elif mc in ("live.text", "live.menu"):
         on = v.get("parameter_initial", [0])[0]
         lit = mc == "live.text" and on

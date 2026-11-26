@@ -204,6 +204,53 @@ ok = len(flows) == 3 and sum(1 for f in flows if not bx[f].get("hidden")) == 1 a
     all(sum(1 for f in flows if (k, "hidden 0") in reach[f]) == 1 and sum(1 for f in flows if (k, "hidden 1") in reach[f]) == 2 for k in range(3))
 rec("B16", "routing readout: 3 lines, one visible by default, each B Input value shows one and hides two", ok, f"{len(flows)} lines")
 
+# --- B17 Starting points menu: not a parameter, one complete, in-range value set per preset ------------------
+M = devs["Twin Phasor 76"]
+bx = {b["box"]["id"]: b["box"] for b in M["boxes"]}
+um = [b for b in bx.values() if b["maxclass"] == "umenu"]
+issues = []
+if len(um) != 1 or um[0].get("parameter_enable"):
+    issues.append("expected one non-parameter umenu")
+outs = {}
+for l in M["lines"]:
+    outs.setdefault(l["patchline"]["source"][0], []).append((l["patchline"]["source"][1], l["patchline"]["destination"][0]))
+unp = next(b for b in bx.values() if b.get("text", "").startswith("unpack "))
+targets = {o: d for o, d in outs[unp["id"]]}
+order = [bx[targets[i]] for i in range(unp["numoutlets"])]
+msgs = [b for b in bx.values() if b["maxclass"] == "message" and any(d == unp["id"] for _, d in outs.get(b["id"], []))]
+from presets import PRESETS, EXCLUDE
+if len(msgs) != len(PRESETS):
+    issues.append(f"{len(msgs)} preset messages for {len(PRESETS)} presets")
+gen_sets = []
+# control -> gen param + scaling (follow the wiring as in tools/make_ui_mapping.py)
+def gen_of(cid):
+    cur, scale, inv = cid, 1.0, False
+    for _ in range(4):
+        nxt = [d for o, d in outs.get(cur, []) if bx[d]["maxclass"] == "newobj"]
+        if not nxt: return None
+        cur = nxt[0]; t = bx[cur]["text"]
+        if t.startswith("* "): scale = float(t[2:])
+        elif t == "!- 1": inv = True
+        elif t.startswith("prepend "): return t.split()[1], scale, inv
+    return None
+for m in sorted(msgs, key=lambda b: b["patching_rect"][0]):
+    vals = [float(x) for x in m["text"].split()]
+    if len(vals) != len(order):
+        issues.append(f"preset message has {len(vals)} values for {len(order)} controls"); continue
+    g = {}
+    for c, x in zip(order, vals):
+        v = c["saved_attribute_attributes"]["valueof"]
+        if v["parameter_longname"] in EXCLUDE: issues.append("preset touches " + v["parameter_longname"])
+        if v["parameter_type"] == 0 and not (v["parameter_mmin"] <= x <= v["parameter_mmax"]): issues.append(f"{v['parameter_longname']}={x} out of range")
+        if v["parameter_type"] == 2 and not (0 <= x <= len(v["parameter_enum"]) - 1 and x == int(x)): issues.append(f"{v['parameter_longname']}={x} bad index")
+        gp = gen_of(c["id"])
+        if gp: g[gp[0]] = (1 - x) if gp[2] else x * gp[1]
+    gen_sets.append(g)
+(ROOT / "tests" / "build").mkdir(parents=True, exist_ok=True)
+(ROOT / "tests" / "build" / "presets_gen.json").write_text(json.dumps([[n, g] for (n, _), g in zip(PRESETS, gen_sets)]))
+rec("B17", f"Starting points menu: non-parameter, {len(PRESETS)} complete in-range presets, Route/Bus untouched", not issues,
+    "; ".join(issues[:5]) or f"{len(order)} controls per preset")
+
 failed = [r for r in results if r["status"] == "FAIL"]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 if "--json" in sys.argv:

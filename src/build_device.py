@@ -497,6 +497,44 @@ DIAL_STYLE = dict(activedialcolor=ACC_N, dialcolor=TRACK, needlecolor=INK, activ
 def group(x, w, title):
     section(x, w, title, ACC_N)
 
+# ---- Starting points menu (2026-11-27): a plain umenu, NOT a Live parameter, so the parameter contract is
+#      unchanged. Choosing an item sends a full set of values to the existing controls through one unpack.
+from presets import PRESETS, EXCLUDE  # noqa: E402
+ctl = {}
+for b in boxes:
+    v = b["box"].get("saved_attribute_attributes", {}).get("valueof")
+    if v and v["parameter_longname"] not in EXCLUDE:
+        ctl[v["parameter_longname"]] = (b["box"]["id"], v)
+order = list(ctl)
+items = ["Starting points…"] + [n for n, _ in PRESETS]
+um = {"box": {"id": nid("um"), "maxclass": "umenu", "items": [x for it in items for x in (it, ",")][:-1],
+              "numinlets": 1, "numoutlets": 3, "outlettype": ["int", "", ""], "parameter_enable": 0,
+              "presentation": 1, "presentation_rect": [430, 3, 170, 17], "patching_rect": [30, 1900, 170, 22],
+              "fontname": FONT, "fontsize": 9.0, "bgcolor": CTRL, "bgfillcolor": fill(CTRL), "textcolor": INK,
+              "color": INK2, "arrow": 1, "align": 0, "hint": "Load a starting point. Sets the controls; Route and Bus are left alone."}}
+UM = add(um)
+sel = add(newobj(nid("psel"), "sel " + " ".join(str(i + 1) for i in range(len(PRESETS))), numinlets=2,
+                 numoutlets=len(PRESETS) + 1, outlettype=["bang"] * len(PRESETS) + [""], patching_rect=[30, 1930, 300, 22]))
+line(UM, 0, sel, 0)
+kinds = ["f" if v["parameter_type"] == 0 else "i" for _, v in ctl.values()]
+up = add(newobj(nid("punp"), "unpack " + " ".join(kinds), numinlets=1, numoutlets=len(kinds),
+                outlettype=["float" if k == "f" else "int" for k in kinds], patching_rect=[30, 2020, 900, 22]))
+PRESET_VALUES = []
+for k, (name, over) in enumerate(PRESETS):
+    vals = []
+    for ln in order:
+        v = ctl[ln][1]
+        x = over.get(ln, v["parameter_initial"][0])
+        vals.append(x)
+    PRESET_VALUES.append((name, dict(zip(order, vals))))
+    txt_ = " ".join((f"{x:g}" if kinds[i] == "f" else str(int(x))) for i, x in enumerate(vals))
+    m = add({"box": {"id": nid("pm"), "maxclass": "message", "text": txt_, "numinlets": 2, "numoutlets": 1,
+                     "outlettype": [""], "patching_rect": [30 + 40 * k, 1970, 300, 22]}})
+    line(sel, k, m, 0); line(m, 0, up, 0)
+for i, ln in enumerate(order):
+    line(up, i, ctl[ln][0], 0)
+(OUTDIR / "src_presets_values.json").write_text(json.dumps(PRESET_VALUES, indent=1)) if "--dump-presets" in sys.argv else None
+
 patch = build_patcher(boxes, lines, name="Twin Phasor 76", width=W, height=H)
 patch["patcher"]["description"] = "Dual 6-stage optical phasor modelled on the 1975 Bi-Phase circuit, with switchable vintage quirks."
 stamp(patch)
