@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt numpy==2.5.3 matplotlib==3.11.2 pillow==12.3.0
+      # Static patch tests (incl. reproducible build and the S4 parameter
+      # contract), the gen~ -> JS translation and the DSP tests.
+      - name: Run all suites
+        run: python tests/run_tests.py
+      - name: Committed device matches a fresh build
+        run: |
+          python src/build_device.py
+          git diff --stat --exit-code -- '*.amxd' '*.maxpat' '*.genexpr'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: tests/results/
