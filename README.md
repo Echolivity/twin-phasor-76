@@ -10,6 +10,7 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/license-GPL--3.0-3750a9" alt="License: GPL-3.0">
+    <a href="https://github.com/Echolivity/twin-phasor-76/actions/workflows/tests.yml"><img src="https://github.com/Echolivity/twin-phasor-76/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   </p>
 </div>
 

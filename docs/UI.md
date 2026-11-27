@@ -60,7 +60,7 @@ Each control has a description in Live's **Info View** (bottom-left of Live; hov
 | Requested | Status |
 |---|---|
 | Compact / standard / expanded window sizes | **Not possible.** Max for Live devices have a fixed 169 px height and a width fixed at design time, and there's no user resizing. One layout at 1132 px is provided. Live's own device fold collapses it. |
-| Preset selector and save/load in the header | **Not added.** Live's preset system (the device's save icon and the browser) stores all 42 parameters. A second in-device system would duplicate it. |
+| Preset selector and save/load in the header | **Partly added (v0.9.0-beta).** A **Starting points** menu in the header loads nine factory starting points into the controls; it is not a Live parameter, so the S4 contract is unchanged. Saving and loading your own presets stays with Live's preset system (the device's save icon and the browser), which stores all 42 parameters. |
 | Global bypass control | **Live's own device switch** (top-left of the device title bar). Phasor A/B have their own on/off. |
 | Per-phasor Rate | Rates belong to the sweep generators: Gen 1 drives A (and B when B Sweep = G1); Gen 2 drives B. Shown under Modulation. |
 | Per-phasor Mix, per-phasor stereo controls | **Not implemented in the DSP.** Mix is global. Not added as fake controls. |
