@@ -22,9 +22,9 @@ Twin Phasor 76 is a dual six-stage optical phasor modelled on the 1975 Bi-Phase 
 
 It brings the character of that classic machine into Max for Live, while keeping the original's quirks optional. Switch to **MODERN** for a clean, matched response; switch to **VINTAGE** to bring the character back in.
 
-> **Release candidate S4 · Conditional**
+> **v0.9.0-beta · Conditional**
 >
-> Confirmed to load in Ableton Live 12.4.15 with Max 9.1.5 on Windows (17 November 2026). Offline build and DSP tests pass. Remaining Live routing, automation and listening checks are tracked in [`docs/OWNER_TESTS.md`](docs/OWNER_TESTS.md).
+> Owner-tested in Ableton Live 12 on 28 November 2026: the redesigned panel, the Starting points menu, recall of sets saved with the older build, and LFO mapping all work. Offline build and DSP tests pass. The remaining checks (switching and automation smoothness, device presets, CPU, Push, the separate-channel null test) are tracked in [`docs/OWNER_TESTS.md`](docs/OWNER_TESTS.md).
 
 ## At a glance
 
@@ -197,7 +197,7 @@ The automated suites run the shipped gen~ code through an offline translation an
 - preset compatibility;
 - reproducible builds.
 
-This is simulation, not native Live testing. In Live, loading is confirmed and the remaining checks are in progress.
+This is simulation, not native Live testing. The Live checks done so far are listed in `docs/OWNER_TESTS.md`.
 
 Known limitations:
 - Photocell constants are estimates, not measured on an original unit.

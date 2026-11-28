@@ -1,6 +1,6 @@
 # Twin Phasor 76 interface (redesign, 2026-11-18)
 
-**Status: built and statically validated; not yet loaded in Ableton Live.** Everything below is checked by the automated suites except where marked **UNVERIFIED (needs Live)**.
+**Status: owner-tested in Ableton Live 12 on 28 Nov 2026** (panel, readout, lamps, buttons, Starting points, old-set recall; see `docs/OWNER_TESTS.md`). Everything below is checked by the automated suites except where marked **UNVERIFIED (needs Live)**.
 
 ![Before and after](img/ui/before_s4.png)
 <sub>Before (S4)</sub>

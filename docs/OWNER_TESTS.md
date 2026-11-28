@@ -8,16 +8,20 @@ Setup: Live 12.4.15 / Max 9.1.5, Windows 11, RME Fireface UCX II.
 | # | Test | How | Pass if | Result |
 |---|---|---|---|---|
 | L1 | Loads | Drag the .amxd onto an audio track | No crash, panel shows | **PASS (2026-11-17)** |
-| L2 | Plays | Default settings on a loop | Slow sweep, A light pulses, no clicks | |
+| L2 | Plays | Default settings on a loop | Slow sweep, A light pulses, no clicks | **PASS (2026-11-28)** |
 | L3 | Switch while playing | Flip VINTAGE↔MODERN, FULL WET, Out Mode, Route, A Sweep→ENV, Sweep Sync→QUAD | No clicks | |
-| L4 | Buttons latch | Click PHASOR A/B and a quirk button | Stays on after one click | |
+| L4 | Buttons latch | Click PHASOR A/B and a quirk button | Stays on after one click | **PASS (2026-11-28)** |
 | L5 | Automation | Draw fast automation on A Depth, B Feedback, Mix, Env Amount | No zipper noise | |
 | L6 | MIDI map | Ctrl+M, map Pedal and Mix to KeyLab knobs | Controls follow | |
-| L7 | Save / reopen | Set knobs off default, save the set, quit, reopen | All values restored | |
+| L7 | Save / reopen | Set knobs off default, save the set, quit, reopen | All values restored | **PASS (2026-11-28)**: a set saved with the S4 build reopened with every value on the new panel |
 | L8 | Preset | Save a device preset, reset, recall | All values return | |
 | L9 | Separate channel | See below | Near silence | |
 | L10 | CPU | 4 instances, A+B on, full feedback | Note the CPU meter; no dropouts at 256 samples | |
 | L11 | Push (if connected) | Open the device on Push | Bank 1 = "Perform" | |
+
+## B. v0.9.0-beta session, 28 Nov 2026 (Live 12, owner)
+
+All passed: the new panel loads with five sections and nothing clipped; both phasor lamps pulse; the header readout follows B Input; ON/OFF, FULL WET and quirk buttons latch; all 9 Starting points load while playing without clicks; Starting points leave Route and Bus alone; an old set recalls every value; Live's LFO device maps to A Depth.
 
 **L9 setup:**
 - Track 1: Twin Phasor with both PHASOR buttons off, Route = Dry + Bus.
