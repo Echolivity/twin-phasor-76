@@ -14,9 +14,9 @@ Setup: Live 12.4.15 / Max 9.1.5, Windows 11, RME Fireface UCX II.
 | L5 | Automation | Draw fast automation on A Depth, B Feedback, Mix, Env Amount | No zipper noise | |
 | L6 | MIDI map | Ctrl+M, map Pedal and Mix to KeyLab knobs | Controls follow | |
 | L7 | Save / reopen | Set knobs off default, save the set, quit, reopen | All values restored | **PASS (2026-11-28)**: a set saved with the S4 build reopened with every value on the new panel |
-| L8 | Preset | Save a device preset, reset, recall | All values return | |
+| L8 | Preset | Save a device preset, reset, recall | All values return | **PASS (2026-12-03)** |
 | L9 | Separate channel | See below | Near silence | **PASS (2026-11-28)** |
-| L10 | CPU | 4 instances, A+B on, full feedback | Note the CPU meter; no dropouts at 256 samples | |
+| L10 | CPU | 4 instances, A+B on, full feedback | Note the CPU meter; no dropouts at 256 samples | **PASS (2026-12-03)** (meter reading not recorded) |
 | L11 | Push (if connected) | Open the device on Push | Bank 1 = "Perform" | |
 
 ## B. v0.9.0-beta session, 28 Nov 2026 (Live 12, owner)
