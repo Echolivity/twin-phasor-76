@@ -96,7 +96,7 @@
         "box": {
          "id": "obj-1",
          "maxclass": "codebox",
-         "code": "Param g1_rate(0.6, min=0.1, max=18);\nParam g1_shape(0, min=0, max=1);\nParam g1_src(0, min=0, max=1);\nParam g2_rate(3.5, min=0.1, max=18);\nParam g2_shape(0, min=0, max=1);\nParam a_on(1, min=0, max=1);\nParam a_depth(0.8, min=0, max=1);\nParam a_fb(0.35, min=0, max=1);\nParam a_sweep(0, min=0, max=2);\nParam b_on(0, min=0, max=1);\nParam b_depth(0.8, min=0, max=1);\nParam b_fb(0.35, min=0, max=1);\nParam b_sweep(0, min=0, max=3);\nParam b_sync(0, min=0, max=2);\nParam b_input(1, min=0, max=2);\nParam pedal(0.5, min=0, max=1);\nParam mixamt(0.5, min=0, max=1);\nParam fullwet(0, min=0, max=1);\nParam outmode(1, min=0, max=3);\nParam insum(1, min=0, max=1);\nParam drive(0, min=-24, max=24);\nParam outgain(0, min=-24, max=12);\nParam route(0, min=0, max=2);\nParam vintage(1, min=0, max=1);\nParam q_lag_p(1, min=0, max=1);\nParam q_mis_p(1, min=0, max=1);\nParam q_law_p(1, min=0, max=1);\nParam q_rng_p(1, min=0, max=1);\nParam q_clip_p(1, min=0, max=1);\nParam q_noise_p(1, min=0, max=1);\nParam q_hum_p(0, min=0, max=1);\nParam hum_hz(0, min=0, max=1);\nParam q_fade_p(1, min=0, max=1);\nParam q_lfo_p(1, min=0, max=1);\nParam q_bw_p(1, min=0, max=1);\nParam mod_lo(150, min=20, max=2000);\nParam mod_hi(9000, min=500, max=18000);\nParam env_amt(0.5, min=0, max=1);\nParam env_att(10, min=1, max=100);\nParam env_rel(250, min=20, max=2000);\nParam env_pol(0, min=0, max=1);\n\nHistory ph1(0);\nHistory ph2(0);\nHistory ped_s(0);\nHistory mix_s(0);\nHistory da_s(0);\nHistory db_s(0);\nHistory fa_s(0);\nHistory fb_s(0);\nHistory drv_s(0);\nHistory og_s(0);\nHistory lsa(0);\nHistory lsb(0);\nHistory envf(0);\nHistory eamt_s(0);\nHistory hp_xa(0);\nHistory hp_ya(0);\nHistory hp_xb(0);\nHistory hp_yb(0);\nHistory humph(0);\nHistory fb6_a(0);\nHistory fb6_b(0);\nHistory fhx_a(0);\nHistory fhy_a(0);\nHistory fhx_b(0);\nHistory fhy_b(0);\nHistory fbl_a(0);\nHistory fbl_b(0);\nHistory bp_a(0);\nHistory bp_b(0);\nHistory wV(1);\nHistory wbw(1);\nHistory wcl(1);\nHistory wr0(1);\nHistory wr1(0);\nHistory wr2(0);\nHistory wo0(0);\nHistory wo1(1);\nHistory wo2(0);\nHistory wo3(0);\nHistory wi0(0);\nHistory wi1(1);\nHistory wi2(0);\nHistory wV1(1);\nHistory wbw1(1);\nHistory wcl1(1);\nHistory wr0a(1);\nHistory wr1a(0);\nHistory wr2a(0);\nHistory wo0a(0);\nHistory wo1a(1);\nHistory wo2a(0);\nHistory wo3a(0);\nHistory wi0a(0);\nHistory wi1a(1);\nHistory wi2a(0);\nHistory g_a0(0.3);\nHistory x1_a0(0);\nHistory y1_a0(0);\nHistory g_a1(0.3);\nHistory x1_a1(0);\nHistory y1_a1(0);\nHistory g_a2(0.3);\nHistory x1_a2(0);\nHistory y1_a2(0);\nHistory g_a3(0.3);\nHistory x1_a3(0);\nHistory y1_a3(0);\nHistory g_a4(0.3);\nHistory x1_a4(0);\nHistory y1_a4(0);\nHistory g_a5(0.3);\nHistory x1_a5(0);\nHistory y1_a5(0);\nHistory g_b0(0.3);\nHistory x1_b0(0);\nHistory y1_b0(0);\nHistory g_b1(0.3);\nHistory x1_b1(0);\nHistory y1_b1(0);\nHistory g_b2(0.3);\nHistory x1_b2(0);\nHistory y1_b2(0);\nHistory g_b3(0.3);\nHistory x1_b3(0);\nHistory y1_b3(0);\nHistory g_b4(0.3);\nHistory x1_b4(0);\nHistory y1_b4(0);\nHistory g_b5(0.3);\nHistory x1_b5(0);\nHistory y1_b5(0);\n\nsr = samplerate;\nV = vintage > 0.5;\nq_lag = V && (q_lag_p > 0.5);\nq_mis = V && (q_mis_p > 0.5);\nq_law = V && (q_law_p > 0.5);\nq_rng = V && (q_rng_p > 0.5);\nq_clip = V && (q_clip_p > 0.5);\nq_noise = V && (q_noise_p > 0.5);\nq_hum = V && (q_hum_p > 0.5);\nq_fade = V && (q_fade_p > 0.5);\nq_lfo = V && (q_lfo_p > 0.5);\nq_bw = V && (q_bw_p > 0.5);\nqv_lag = q_lag_p > 0.5;\nqv_mis = q_mis_p > 0.5;\nqv_law = q_law_p > 0.5;\nqv_rng = q_rng_p > 0.5;\neff_a0 = 1.1268;\neff_a1 = 0.8224;\nrm_a0 = 0.8939;\ntk_a0 = 1.2140;\nrm_a1 = 1.0751;\ntk_a1 = 0.9358;\nrm_a2 = 0.9501;\ntk_a2 = 1.0376;\nrm_a3 = 1.0085;\ntk_a3 = 1.2199;\nrm_a4 = 1.1165;\ntk_a4 = 1.2027;\nrm_a5 = 1.0731;\ntk_a5 = 0.8604;\neff_b0 = 1.0490;\neff_b1 = 0.9246;\nrm_b0 = 1.0472;\ntk_b0 = 0.8936;\nrm_b1 = 0.9204;\ntk_b1 = 1.0028;\nrm_b2 = 1.1138;\ntk_b2 = 1.1334;\nrm_b3 = 1.0934;\ntk_b3 = 0.7513;\nrm_b4 = 0.9417;\ntk_b4 = 1.0499;\nrm_b5 = 0.9884;\ntk_b5 = 1.0686;\nc_sm  = 1 - exp(-twopi * 15 / sr);\nc_on  = 1 - exp(-1 / (0.004 * sr));\nc_fb  = 1 - exp(-twopi * 18000 / sr);\nc_bon = 1 - exp(-1 / (0.010 * sr));\nc_boff= 1 - exp(-1 / (0.150 * sr));\nc_fast= 1 - exp(-1 / (0.006 * sr));\nc_sw  = 1 - exp(-1 / (0.003 * sr));\nc_ls  = 1 - exp(-1 / (0.003 * sr));\nc_hp  = exp(-twopi * 8.7 / sr);\nc_fhp = exp(-twopi * 34 / sr);\nmix_t = (fullwet > 0.5) ? 1 : mixamt;\nped_s = ped_s + (pedal - ped_s) * c_sm;\nmix_s = mix_s + (mix_t - mix_s) * c_sm;\nda_s = da_s + (a_depth - da_s) * c_sm;\ndb_s = db_s + (b_depth - db_s) * c_sm;\nfa_s = fa_s + (a_fb - fa_s) * c_sm;\nfb_s = fb_s + (b_fb - fb_s) * c_sm;\ndrv_s = drv_s + (dbtoa(drive) - drv_s) * c_sm;\nog_s = og_s + (dbtoa(outgain) - og_s) * c_sm;\nmlo = min(mod_lo, mod_hi * 0.9); mhi = mod_hi;\nwV1 = fixdenorm(wV1 + (V - wV1) * c_sw); wV = fixdenorm(wV + (wV1 - wV) * c_sw);\nwbw1 = fixdenorm(wbw1 + (q_bw - wbw1) * c_sw); wbw = fixdenorm(wbw + (wbw1 - wbw) * c_sw);\nwcl1 = fixdenorm(wcl1 + (q_clip - wcl1) * c_sw); wcl = fixdenorm(wcl + (wcl1 - wcl) * c_sw);\nwr0a = fixdenorm(wr0a + ((abs(route - 0) < 0.5) - wr0a) * c_sw); wr0 = fixdenorm(wr0 + (wr0a - wr0) * c_sw);\nwi0a = fixdenorm(wi0a + ((abs(b_input - 0) < 0.5) - wi0a) * c_sw); wi0 = fixdenorm(wi0 + (wi0a - wi0) * c_sw);\nwr1a = fixdenorm(wr1a + ((abs(route - 1) < 0.5) - wr1a) * c_sw); wr1 = fixdenorm(wr1 + (wr1a - wr1) * c_sw);\nwi1a = fixdenorm(wi1a + ((abs(b_input - 1) < 0.5) - wi1a) * c_sw); wi1 = fixdenorm(wi1 + (wi1a - wi1) * c_sw);\nwr2a = fixdenorm(wr2a + ((abs(route - 2) < 0.5) - wr2a) * c_sw); wr2 = fixdenorm(wr2 + (wr2a - wr2) * c_sw);\nwi2a = fixdenorm(wi2a + ((abs(b_input - 2) < 0.5) - wi2a) * c_sw); wi2 = fixdenorm(wi2 + (wi2a - wi2) * c_sw);\nwo0a = fixdenorm(wo0a + ((abs(outmode - 0) < 0.5) - wo0a) * c_sw); wo0 = fixdenorm(wo0 + (wo0a - wo0) * c_sw);\nwo1a = fixdenorm(wo1a + ((abs(outmode - 1) < 0.5) - wo1a) * c_sw); wo1 = fixdenorm(wo1 + (wo1a - wo1) * c_sw);\nwo2a = fixdenorm(wo2a + ((abs(outmode - 2) < 0.5) - wo2a) * c_sw); wo2 = fixdenorm(wo2 + (wo2a - wo2) * c_sw);\nwo3a = fixdenorm(wo3a + ((abs(outmode - 3) < 0.5) - wo3a) * c_sw); wo3 = fixdenorm(wo3 + (wo3a - wo3) * c_sw);\nr1 = (g1_src > 0.5) ? (0.1 * pow(180, ped_s)) : g1_rate;\nph1 = wrap(ph1 + r1 / sr, 0, 1);\ntri1 = 1 - 4 * abs(ph1 - 0.5);\nsn1 = q_lfo ? (1.5 * tri1 - 0.5 * tri1 * tri1 * tri1) : sin(halfpi * tri1);\nlfo1 = (g1_shape > 0.5) ? ((ph1 < 0.5) ? -1 : 1) : sn1;\nph2 = wrap(ph2 + g2_rate / sr, 0, 1);\ntri2 = 1 - 4 * abs(ph2 - 0.5);\nsn2 = q_lfo ? (1.5 * tri2 - 0.5 * tri2 * tri2 * tri2) : sin(halfpi * tri2);\nlfo2 = (g2_shape > 0.5) ? ((ph2 < 0.5) ? -1 : 1) : sn2;\nph1q = wrap(ph1 + 0.25, 0, 1);\ntri1q = 1 - 4 * abs(ph1q - 0.5);\nsn1q = q_lfo ? (1.5 * tri1q - 0.5 * tri1q * tri1q * tri1q) : sin(halfpi * tri1q);\nlfo1q = (g1_shape > 0.5) ? ((ph1q < 0.5) ? -1 : 1) : sn1q;\ndet = max(abs(in1), abs(in2));\nca = 1 - exp(-1 / (env_att * 0.001 * sr)); cr = 1 - exp(-1 / (env_rel * 0.001 * sr));\nenvf = fixdenorm(envf + (det - envf) * ((det > envf) ? ca : cr));\neamt_s = eamt_s + (env_amt - eamt_s) * c_sm;\nev = clamp(4 * eamt_s * sqrt(envf), 0, 1);\nse = (env_pol > 0.5) ? (1 - 2 * ev) : (2 * ev - 1);\npv = 2 * ped_s - 1;\nsA = (a_sweep < 0.5) ? lfo1 : ((a_sweep < 1.5) ? pv : se);\ng1b = (b_sync > 1.5) ? lfo1q : lfo1;\nsB = (b_sweep < 0.5) ? g1b : ((b_sweep < 1.5) ? lfo2 : ((b_sweep < 2.5) ? pv : se));\nsB = (abs(b_sync - 1) < 0.5) ? -sB : sB;\nlt_a = clamp(0.5 + 0.5 * sA * da_s, 0, 1);\nlt_b = clamp(0.5 + 0.5 * sB * db_s, 0, 1);\nlsa = fixdenorm(lsa + (lt_a - lsa) * c_ls); ls_a = lsa;\nlsb = fixdenorm(lsb + (lt_b - lsb) * c_ls); ls_b = lsb;\nG_a = fa_s * 0.862; G_b = fb_s * 0.862;\nvs = 2 * drv_s;\ninA = ((insum > 0.5) ? 0.5 * (in1 + in2) : in1) * vs;\ninB = in2 * vs;\nhA = fixdenorm(c_hp * (hp_ya + inA - hp_xa)); hp_xa = inA; hp_ya = hA;\nhB = fixdenorm(c_hp * (hp_yb + inB - hp_xb)); hp_xb = inB; hp_yb = hB;\nx_a = inA + wbw * (hA - inA);\n// ===== PHASOR A =====\nI_a = qv_law ? (0.004 + 0.996*ls_a) : (0.004*pow(250, ls_a));\nfm_a = mlo * pow(mhi / mlo, ls_a);\ngt_a = pow(I_a, 0.85);\ngsum_a = 0;\ntg = gt_a * (qv_mis ? eff_a0 : 1);\ng = g_a0;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a0 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a0 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a0 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a0 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a0 : 1);\ng = g_a1;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a1 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a1 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a1 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a1 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a0 : 1);\ng = g_a2;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a2 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a2 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a2 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a2 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a1 : 1);\ng = g_a3;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a3 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a3 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a3 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a3 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a1 : 1);\ng = g_a4;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a4 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a4 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a4 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a4 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a1 : 1);\ng = g_a5;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a5 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a5 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a5 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a5 = (t - 1) / (t + 1);\nfhp_a = fixdenorm(c_fhp * (fhy_a + fb6_a - fhx_a)); fhx_a = fb6_a; fhy_a = fhp_a;\nfbl_a = fixdenorm(fbl_a + (fhp_a - fbl_a) * c_fb);\nfbin_a = fhp_a + wbw * (fbl_a - fhp_a);\nu = -x_a + G_a * fbin_a + (q_noise ? noise() * 1.7e-4 : 0);\nu = u + wcl * (13.5 * tanh(u / 13.5) - u);\ny = fixdenorm(k_a0 * u + x1_a0 - k_a0 * y1_a0);\nx1_a0 = u; y1_a0 = y; u = y;\ny = fixdenorm(k_a1 * u + x1_a1 - k_a1 * y1_a1);\nx1_a1 = u; y1_a1 = y; u = y;\ny = fixdenorm(k_a2 * u + x1_a2 - k_a2 * y1_a2);\nx1_a2 = u; y1_a2 = y; u = y;\ny = fixdenorm(k_a3 * u + x1_a3 - k_a3 * y1_a3);\nx1_a3 = u; y1_a3 = y; u = y;\ny = fixdenorm(k_a4 * u + x1_a4 - k_a4 * y1_a4);\nx1_a4 = u; y1_a4 = y; u = y;\ny = fixdenorm(k_a5 * u + x1_a5 - k_a5 * y1_a5);\nx1_a5 = u; y1_a5 = y; u = y;\nfb6_a = u;\nwet_a = -(u + wcl * (13.5 * tanh(u / 13.5) - u));\nbt = a_on;\ncb = q_fade ? ((bt > bp_a) ? c_bon : c_boff) : c_fast;\nbp_a = fixdenorm(bp_a + (bt - bp_a) * cb);\nmm = mix_s;\no_a = x_a * (1 - mm * bp_a) + wet_a * mm * bp_a;\nled_a = (wV * pow(gsum_a / 6, 1.1765) + (1 - wV) * ls_a) * bp_a;\nsrcB = inB + wbw * (hB - inB);\nx_b = wi0 * x_a + wi1 * o_a + wi2 * srcB;\n// ===== PHASOR B =====\nI_b = qv_law ? (0.004 + 0.996*ls_b) : (0.004*pow(250, ls_b));\nfm_b = mlo * pow(mhi / mlo, ls_b);\ngt_b = pow(I_b, 0.85);\ngsum_b = 0;\ntg = gt_b * (qv_mis ? eff_b0 : 1);\ng = g_b0;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b0 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b0 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b0 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b0 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b0 : 1);\ng = g_b1;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b1 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b1 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b1 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b1 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b0 : 1);\ng = g_b2;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b2 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b2 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b2 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b2 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b1 : 1);\ng = g_b3;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b3 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b3 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b3 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b3 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b1 : 1);\ng = g_b4;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b4 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b4 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b4 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b4 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b1 : 1);\ng = g_b5;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b5 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b5 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b5 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b5 = (t - 1) / (t + 1);\nfhp_b = fixdenorm(c_fhp * (fhy_b + fb6_b - fhx_b)); fhx_b = fb6_b; fhy_b = fhp_b;\nfbl_b = fixdenorm(fbl_b + (fhp_b - fbl_b) * c_fb);\nfbin_b = fhp_b + wbw * (fbl_b - fhp_b);\nu = -x_b + G_b * fbin_b + (q_noise ? noise() * 1.7e-4 : 0);\nu = u + wcl * (13.5 * tanh(u / 13.5) - u);\ny = fixdenorm(k_b0 * u + x1_b0 - k_b0 * y1_b0);\nx1_b0 = u; y1_b0 = y; u = y;\ny = fixdenorm(k_b1 * u + x1_b1 - k_b1 * y1_b1);\nx1_b1 = u; y1_b1 = y; u = y;\ny = fixdenorm(k_b2 * u + x1_b2 - k_b2 * y1_b2);\nx1_b2 = u; y1_b2 = y; u = y;\ny = fixdenorm(k_b3 * u + x1_b3 - k_b3 * y1_b3);\nx1_b3 = u; y1_b3 = y; u = y;\ny = fixdenorm(k_b4 * u + x1_b4 - k_b4 * y1_b4);\nx1_b4 = u; y1_b4 = y; u = y;\ny = fixdenorm(k_b5 * u + x1_b5 - k_b5 * y1_b5);\nx1_b5 = u; y1_b5 = y; u = y;\nfb6_b = u;\nwet_b = -(u + wcl * (13.5 * tanh(u / 13.5) - u));\nbt = b_on;\ncb = q_fade ? ((bt > bp_b) ? c_bon : c_boff) : c_fast;\nbp_b = fixdenorm(bp_b + (bt - bp_b) * cb);\nmm = mix_s;\no_b = x_b * (1 - mm * bp_b) + wet_b * mm * bp_b;\nled_b = (wV * pow(gsum_b / 6, 1.1765) + (1 - wV) * ls_b) * bp_b;\nhz = (hum_hz > 0.5) ? 60 : 50;\nhumph = wrap(humph + hz / sr, 0, 1);\nhum = q_hum ? (2e-4 * sin(twopi * humph) + 6e-5 * sin(3 * twopi * humph)) : 0;\nmono = wo1 * o_b + wo2 * o_a + wo3 * 0.5 * (o_a + o_b);\noL = wo0 * o_a + mono; oR = wo0 * o_b + mono;\nsc = og_s / vs;\npL = (oL + hum) * sc; pR = (oR + hum) * sc;\nout1 = wr0 * pL + wr1 * in1; out2 = wr0 * pR + wr1 * in2;\nout3 = (wr1 + wr2) * pL; out4 = (wr1 + wr2) * pR;\nout5 = led_a;\nout6 = led_b;\n",
+         "code": "Param g1_rate(0.6, min=0.1, max=18);\nParam g1_shape(0, min=0, max=1);\nParam g1_src(0, min=0, max=1);\nParam g2_rate(3.5, min=0.1, max=18);\nParam g2_shape(0, min=0, max=1);\nParam a_on(1, min=0, max=1);\nParam a_depth(0.8, min=0, max=1);\nParam a_fb(0.35, min=0, max=1);\nParam a_sweep(0, min=0, max=2);\nParam b_on(0, min=0, max=1);\nParam b_depth(0.8, min=0, max=1);\nParam b_fb(0.35, min=0, max=1);\nParam b_sweep(0, min=0, max=3);\nParam b_sync(0, min=0, max=2);\nParam b_input(1, min=0, max=2);\nParam pedal(0.5, min=0, max=1);\nParam mixamt(0.5, min=0, max=1);\nParam fullwet(0, min=0, max=1);\nParam outmode(1, min=0, max=3);\nParam insum(1, min=0, max=1);\nParam drive(0, min=-24, max=24);\nParam outgain(0, min=-24, max=12);\nParam route(0, min=0, max=2);\nParam vintage(1, min=0, max=1);\nParam q_lag_p(1, min=0, max=1);\nParam q_mis_p(1, min=0, max=1);\nParam q_law_p(1, min=0, max=1);\nParam q_rng_p(1, min=0, max=1);\nParam q_clip_p(1, min=0, max=1);\nParam q_noise_p(1, min=0, max=1);\nParam q_hum_p(0, min=0, max=1);\nParam hum_hz(0, min=0, max=1);\nParam q_fade_p(1, min=0, max=1);\nParam q_lfo_p(1, min=0, max=1);\nParam q_bw_p(1, min=0, max=1);\nParam mod_lo(150, min=20, max=2000);\nParam mod_hi(9000, min=500, max=18000);\nParam env_amt(0.5, min=0, max=1);\nParam env_att(10, min=1, max=100);\nParam env_rel(250, min=20, max=2000);\nParam env_pol(0, min=0, max=1);\n\nHistory ph1(0);\nHistory ph2(0);\nHistory ped_s(0);\nHistory mix_s(0);\nHistory da_s(0);\nHistory db_s(0);\nHistory fa_s(0);\nHistory fb_s(0);\nHistory drv_s(0);\nHistory og_s(0);\nHistory lsa(0);\nHistory lsb(0);\nHistory envf(0);\nHistory eamt_s(0);\nHistory hp_xa(0);\nHistory hp_ya(0);\nHistory hp_xb(0);\nHistory hp_yb(0);\nHistory humph(0);\nHistory fb6_a(0);\nHistory fb6_b(0);\nHistory fhx_a(0);\nHistory fhy_a(0);\nHistory fhx_b(0);\nHistory fhy_b(0);\nHistory fbl_a(0);\nHistory fbl_b(0);\nHistory bp_a(0);\nHistory bp_b(0);\nHistory wV(1);\nHistory wbw(1);\nHistory wcl(1);\nHistory wr0(1);\nHistory wr1(0);\nHistory wr2(0);\nHistory wo0(0);\nHistory wo1(1);\nHistory wo2(0);\nHistory wo3(0);\nHistory wi0(0);\nHistory wi1(1);\nHistory wi2(0);\nHistory wV1(1);\nHistory wbw1(1);\nHistory wcl1(1);\nHistory wr0a(1);\nHistory wr1a(0);\nHistory wr2a(0);\nHistory wo0a(0);\nHistory wo1a(1);\nHistory wo2a(0);\nHistory wo3a(0);\nHistory wi0a(0);\nHistory wi1a(1);\nHistory wi2a(0);\nHistory g_a0(0.3);\nHistory x1_a0(0);\nHistory y1_a0(0);\nHistory g_a1(0.3);\nHistory x1_a1(0);\nHistory y1_a1(0);\nHistory g_a2(0.3);\nHistory x1_a2(0);\nHistory y1_a2(0);\nHistory g_a3(0.3);\nHistory x1_a3(0);\nHistory y1_a3(0);\nHistory g_a4(0.3);\nHistory x1_a4(0);\nHistory y1_a4(0);\nHistory g_a5(0.3);\nHistory x1_a5(0);\nHistory y1_a5(0);\nHistory g_b0(0.3);\nHistory x1_b0(0);\nHistory y1_b0(0);\nHistory g_b1(0.3);\nHistory x1_b1(0);\nHistory y1_b1(0);\nHistory g_b2(0.3);\nHistory x1_b2(0);\nHistory y1_b2(0);\nHistory g_b3(0.3);\nHistory x1_b3(0);\nHistory y1_b3(0);\nHistory g_b4(0.3);\nHistory x1_b4(0);\nHistory y1_b4(0);\nHistory g_b5(0.3);\nHistory x1_b5(0);\nHistory y1_b5(0);\n\nsr = samplerate;\nV = vintage > 0.5;\nq_lag = V && (q_lag_p > 0.5);\nq_mis = V && (q_mis_p > 0.5);\nq_law = V && (q_law_p > 0.5);\nq_rng = V && (q_rng_p > 0.5);\nq_clip = V && (q_clip_p > 0.5);\nq_noise = V && (q_noise_p > 0.5);\nq_hum = V && (q_hum_p > 0.5);\nq_fade = V && (q_fade_p > 0.5);\nq_lfo = V && (q_lfo_p > 0.5);\nq_bw = V && (q_bw_p > 0.5);\nqv_lag = q_lag_p > 0.5;\nqv_mis = q_mis_p > 0.5;\nqv_law = q_law_p > 0.5;\nqv_rng = q_rng_p > 0.5;\neff_a0 = 1.1268;\neff_a1 = 0.8224;\nrm_a0 = 0.8939;\ntk_a0 = 1.2140;\nrm_a1 = 1.0751;\ntk_a1 = 0.9358;\nrm_a2 = 0.9501;\ntk_a2 = 1.0376;\nrm_a3 = 1.0085;\ntk_a3 = 1.2199;\nrm_a4 = 1.1165;\ntk_a4 = 1.2027;\nrm_a5 = 1.0731;\ntk_a5 = 0.8604;\neff_b0 = 1.0490;\neff_b1 = 0.9246;\nrm_b0 = 1.0472;\ntk_b0 = 0.8936;\nrm_b1 = 0.9204;\ntk_b1 = 1.0028;\nrm_b2 = 1.1138;\ntk_b2 = 1.1334;\nrm_b3 = 1.0934;\ntk_b3 = 0.7513;\nrm_b4 = 0.9417;\ntk_b4 = 1.0499;\nrm_b5 = 0.9884;\ntk_b5 = 1.0686;\nc_sm  = 1 - exp(-twopi * 15 / sr);\nc_on  = 1 - exp(-1 / (0.004 * sr));\nc_fb  = 1 - exp(-twopi * 18000 / sr);\nc_bon = 1 - exp(-1 / (0.010 * sr));\nc_boff= 1 - exp(-1 / (0.150 * sr));\nc_fast= 1 - exp(-1 / (0.006 * sr));\nc_sw  = 1 - exp(-1 / (0.003 * sr));\nc_ls  = 1 - exp(-1 / (0.003 * sr));\nc_hp  = exp(-twopi * 8.7 / sr);\nc_fhp = exp(-twopi * 34 / sr);\nmix_t = (fullwet > 0.5) ? 1 : mixamt;\nped_s = ped_s + (pedal - ped_s) * c_sm;\nmix_s = mix_s + (mix_t - mix_s) * c_sm;\nda_s = da_s + (a_depth - da_s) * c_sm;\ndb_s = db_s + (b_depth - db_s) * c_sm;\nfa_s = fa_s + (a_fb - fa_s) * c_sm;\nfb_s = fb_s + (b_fb - fb_s) * c_sm;\ndrv_s = drv_s + (dbtoa(drive) - drv_s) * c_sm;\nog_s = og_s + (dbtoa(outgain) - og_s) * c_sm;\nmlo = min(mod_lo, mod_hi * 0.9); mhi = mod_hi;\nwV1 = fixdenorm(wV1 + (V - wV1) * c_sw); wV = fixdenorm(wV + (wV1 - wV) * c_sw);\nwbw1 = fixdenorm(wbw1 + (q_bw - wbw1) * c_sw); wbw = fixdenorm(wbw + (wbw1 - wbw) * c_sw);\nwcl1 = fixdenorm(wcl1 + (q_clip - wcl1) * c_sw); wcl = fixdenorm(wcl + (wcl1 - wcl) * c_sw);\nwr0a = fixdenorm(wr0a + ((abs(route - 0) < 0.5) - wr0a) * c_sw); wr0 = fixdenorm(wr0 + (wr0a - wr0) * c_sw);\nwi0a = fixdenorm(wi0a + ((abs(b_input - 0) < 0.5) - wi0a) * c_sw); wi0 = fixdenorm(wi0 + (wi0a - wi0) * c_sw);\nwr1a = fixdenorm(wr1a + ((abs(route - 1) < 0.5) - wr1a) * c_sw); wr1 = fixdenorm(wr1 + (wr1a - wr1) * c_sw);\nwi1a = fixdenorm(wi1a + ((abs(b_input - 1) < 0.5) - wi1a) * c_sw); wi1 = fixdenorm(wi1 + (wi1a - wi1) * c_sw);\nwr2a = fixdenorm(wr2a + ((abs(route - 2) < 0.5) - wr2a) * c_sw); wr2 = fixdenorm(wr2 + (wr2a - wr2) * c_sw);\nwi2a = fixdenorm(wi2a + ((abs(b_input - 2) < 0.5) - wi2a) * c_sw); wi2 = fixdenorm(wi2 + (wi2a - wi2) * c_sw);\nwo0a = fixdenorm(wo0a + ((abs(outmode - 0) < 0.5) - wo0a) * c_sw); wo0 = fixdenorm(wo0 + (wo0a - wo0) * c_sw);\nwo1a = fixdenorm(wo1a + ((abs(outmode - 1) < 0.5) - wo1a) * c_sw); wo1 = fixdenorm(wo1 + (wo1a - wo1) * c_sw);\nwo2a = fixdenorm(wo2a + ((abs(outmode - 2) < 0.5) - wo2a) * c_sw); wo2 = fixdenorm(wo2 + (wo2a - wo2) * c_sw);\nwo3a = fixdenorm(wo3a + ((abs(outmode - 3) < 0.5) - wo3a) * c_sw); wo3 = fixdenorm(wo3 + (wo3a - wo3) * c_sw);\nr1 = (g1_src > 0.5) ? (0.1 * pow(180, ped_s)) : g1_rate;\nph1 = wrap(ph1 + r1 / sr, 0, 1);\ntri1 = 1 - 4 * abs(ph1 - 0.5);\nsn1 = q_lfo ? (1.5 * tri1 - 0.5 * tri1 * tri1 * tri1) : sin(halfpi * tri1);\nlfo1 = (g1_shape > 0.5) ? ((ph1 < 0.5) ? -1 : 1) : sn1;\nph2 = wrap(ph2 + g2_rate / sr, 0, 1);\ntri2 = 1 - 4 * abs(ph2 - 0.5);\nsn2 = q_lfo ? (1.5 * tri2 - 0.5 * tri2 * tri2 * tri2) : sin(halfpi * tri2);\nlfo2 = (g2_shape > 0.5) ? ((ph2 < 0.5) ? -1 : 1) : sn2;\nph1q = wrap(ph1 + 0.25, 0, 1);\ntri1q = 1 - 4 * abs(ph1q - 0.5);\nsn1q = q_lfo ? (1.5 * tri1q - 0.5 * tri1q * tri1q * tri1q) : sin(halfpi * tri1q);\nlfo1q = (g1_shape > 0.5) ? ((ph1q < 0.5) ? -1 : 1) : sn1q;\ndet = max(abs(in1), abs(in2));\nca = 1 - exp(-1 / (env_att * 0.001 * sr)); cr = 1 - exp(-1 / (env_rel * 0.001 * sr));\nenvf = fixdenorm(envf + (det - envf) * ((det > envf) ? ca : cr));\neamt_s = eamt_s + (env_amt - eamt_s) * c_sm;\nev = clamp(4 * eamt_s * sqrt(envf), 0, 1);\nse = (env_pol > 0.5) ? (1 - 2 * ev) : (2 * ev - 1);\npv = 2 * ped_s - 1;\nsA = (a_sweep < 0.5) ? lfo1 : ((a_sweep < 1.5) ? pv : se);\ng1b = (b_sync > 1.5) ? lfo1q : lfo1;\nsB = (b_sweep < 0.5) ? g1b : ((b_sweep < 1.5) ? lfo2 : ((b_sweep < 2.5) ? pv : se));\nsB = (abs(b_sync - 1) < 0.5) ? -sB : sB;\nlt_a = clamp(0.5 + 0.5 * sA * da_s, 0, 1);\nlt_b = clamp(0.5 + 0.5 * sB * db_s, 0, 1);\nlsa = fixdenorm(lsa + (lt_a - lsa) * c_ls); ls_a = lsa;\nlsb = fixdenorm(lsb + (lt_b - lsb) * c_ls); ls_b = lsb;\nG_a = fa_s * 0.862; G_b = fb_s * 0.862;\nvs = 2 * drv_s;\ndg = max(drv_s, 1);\ndw = clamp((dg - 1) * 2, 0, 1);\ndmk = 0.25 * dg / tanh(0.25 * dg);\nsinA = (insum > 0.5) ? 0.5 * (in1 + in2) : in1;\ninA = (sinA + dw * (tanh(dg * sinA) / dg * dmk - sinA)) * vs;\ninB = (in2 + dw * (tanh(dg * in2) / dg * dmk - in2)) * vs;\nhA = fixdenorm(c_hp * (hp_ya + inA - hp_xa)); hp_xa = inA; hp_ya = hA;\nhB = fixdenorm(c_hp * (hp_yb + inB - hp_xb)); hp_xb = inB; hp_yb = hB;\nx_a = inA + wbw * (hA - inA);\n// ===== PHASOR A =====\nI_a = qv_law ? (0.004 + 0.996*ls_a) : (0.004*pow(250, ls_a));\nfm_a = mlo * pow(mhi / mlo, ls_a);\ngt_a = pow(I_a, 0.85);\ngsum_a = 0;\ntg = gt_a * (qv_mis ? eff_a0 : 1);\ng = g_a0;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a0 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a0 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a0 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a0 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a0 : 1);\ng = g_a1;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a1 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a1 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a1 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a1 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a0 : 1);\ng = g_a2;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a2 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a2 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a2 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a2 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a1 : 1);\ng = g_a3;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a3 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a3 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a3 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a3 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a1 : 1);\ng = g_a4;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a4 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a4 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a4 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a4 = (t - 1) / (t + 1);\ntg = gt_a * (qv_mis ? eff_a1 : 1);\ng = g_a5;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_a5 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_a5 = g;\ngsum_a = gsum_a + g;\nR = 3300 * (qv_mis ? rm_a5 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_a * pow(max(fv, 1) / fm_a, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_a5 = (t - 1) / (t + 1);\nfhp_a = fixdenorm(c_fhp * (fhy_a + fb6_a - fhx_a)); fhx_a = fb6_a; fhy_a = fhp_a;\nfbl_a = fixdenorm(fbl_a + (fhp_a - fbl_a) * c_fb);\nfbin_a = fhp_a + wbw * (fbl_a - fhp_a);\nu = -x_a + G_a * fbin_a + (q_noise ? noise() * 1.7e-4 : 0);\nu = u + wcl * (13.5 * tanh(u / 13.5) - u);\ny = fixdenorm(k_a0 * u + x1_a0 - k_a0 * y1_a0);\nx1_a0 = u; y1_a0 = y; u = y;\ny = fixdenorm(k_a1 * u + x1_a1 - k_a1 * y1_a1);\nx1_a1 = u; y1_a1 = y; u = y;\ny = fixdenorm(k_a2 * u + x1_a2 - k_a2 * y1_a2);\nx1_a2 = u; y1_a2 = y; u = y;\ny = fixdenorm(k_a3 * u + x1_a3 - k_a3 * y1_a3);\nx1_a3 = u; y1_a3 = y; u = y;\ny = fixdenorm(k_a4 * u + x1_a4 - k_a4 * y1_a4);\nx1_a4 = u; y1_a4 = y; u = y;\ny = fixdenorm(k_a5 * u + x1_a5 - k_a5 * y1_a5);\nx1_a5 = u; y1_a5 = y; u = y;\nfb6_a = u;\nwet_a = -(u + wcl * (13.5 * tanh(u / 13.5) - u));\nbt = a_on;\ncb = q_fade ? ((bt > bp_a) ? c_bon : c_boff) : c_fast;\nbp_a = fixdenorm(bp_a + (bt - bp_a) * cb);\nmm = mix_s;\no_a = x_a * (1 - mm * bp_a) + wet_a * mm * bp_a;\nled_a = (wV * pow(gsum_a / 6, 1.1765) + (1 - wV) * ls_a) * bp_a;\nsrcB = inB + wbw * (hB - inB);\nx_b = wi0 * x_a + wi1 * o_a + wi2 * srcB;\n// ===== PHASOR B =====\nI_b = qv_law ? (0.004 + 0.996*ls_b) : (0.004*pow(250, ls_b));\nfm_b = mlo * pow(mhi / mlo, ls_b);\ngt_b = pow(I_b, 0.85);\ngsum_b = 0;\ntg = gt_b * (qv_mis ? eff_b0 : 1);\ng = g_b0;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b0 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b0 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b0 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b0 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b0 : 1);\ng = g_b1;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b1 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b1 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b1 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b1 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b0 : 1);\ng = g_b2;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b2 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b2 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b2 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b2 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b1 : 1);\ng = g_b3;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b3 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b3 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b3 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b3 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b1 : 1);\ng = g_b4;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b4 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b4 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b4 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b4 = (t - 1) / (t + 1);\ntg = gt_b * (qv_mis ? eff_b1 : 1);\ng = g_b5;\ntoff = clamp(0.020 / sqrt(max(g, 0.004)), 0.02, 0.35) * (qv_mis ? tk_b5 : 1);\ncc = (tg > g) ? c_on : (1 - exp(-1 / (toff * sr)));\ng = qv_lag ? (g + (tg - g) * cc) : tg;\ng_b5 = g;\ngsum_b = gsum_b + g;\nR = 3300 * (qv_mis ? rm_b5 : 1) / max(g, 0.0001);\nR = qv_rng ? (R * 220000 / (R + 220000)) : R;\nfv = 1 / (twopi * R * 6.8e-9);\nfc = fm_b * pow(max(fv, 1) / fm_b, wV);\nfc = clamp(fc, 10, sr * 0.45);\nt = tan(pi * fc / sr);\nk_b5 = (t - 1) / (t + 1);\nfhp_b = fixdenorm(c_fhp * (fhy_b + fb6_b - fhx_b)); fhx_b = fb6_b; fhy_b = fhp_b;\nfbl_b = fixdenorm(fbl_b + (fhp_b - fbl_b) * c_fb);\nfbin_b = fhp_b + wbw * (fbl_b - fhp_b);\nu = -x_b + G_b * fbin_b + (q_noise ? noise() * 1.7e-4 : 0);\nu = u + wcl * (13.5 * tanh(u / 13.5) - u);\ny = fixdenorm(k_b0 * u + x1_b0 - k_b0 * y1_b0);\nx1_b0 = u; y1_b0 = y; u = y;\ny = fixdenorm(k_b1 * u + x1_b1 - k_b1 * y1_b1);\nx1_b1 = u; y1_b1 = y; u = y;\ny = fixdenorm(k_b2 * u + x1_b2 - k_b2 * y1_b2);\nx1_b2 = u; y1_b2 = y; u = y;\ny = fixdenorm(k_b3 * u + x1_b3 - k_b3 * y1_b3);\nx1_b3 = u; y1_b3 = y; u = y;\ny = fixdenorm(k_b4 * u + x1_b4 - k_b4 * y1_b4);\nx1_b4 = u; y1_b4 = y; u = y;\ny = fixdenorm(k_b5 * u + x1_b5 - k_b5 * y1_b5);\nx1_b5 = u; y1_b5 = y; u = y;\nfb6_b = u;\nwet_b = -(u + wcl * (13.5 * tanh(u / 13.5) - u));\nbt = b_on;\ncb = q_fade ? ((bt > bp_b) ? c_bon : c_boff) : c_fast;\nbp_b = fixdenorm(bp_b + (bt - bp_b) * cb);\nmm = mix_s;\no_b = x_b * (1 - mm * bp_b) + wet_b * mm * bp_b;\nled_b = (wV * pow(gsum_b / 6, 1.1765) + (1 - wV) * ls_b) * bp_b;\nhz = (hum_hz > 0.5) ? 60 : 50;\nhumph = wrap(humph + hz / sr, 0, 1);\nhum = q_hum ? (2e-4 * sin(twopi * humph) + 6e-5 * sin(3 * twopi * humph)) : 0;\nmono = wo1 * o_b + wo2 * o_a + wo3 * 0.5 * (o_a + o_b);\noL = wo0 * o_a + mono; oR = wo0 * o_b + mono;\nsc = og_s / vs;\npL = (oL + hum) * sc; pR = (oR + hum) * sc;\nout1 = wr0 * pL + wr1 * in1; out2 = wr0 * pR + wr1 * in2;\nout3 = (wr1 + wr2) * pL; out4 = (wr1 + wr2) * pR;\nout5 = led_a;\nout6 = led_b;\n",
          "fontface": 0,
          "fontname": "<Monospaced>",
          "fontsize": 12.0,
@@ -470,8 +470,7 @@
       "angle": 270.0,
       "proportion": 0.5,
       "autogradient": 0
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -503,8 +502,7 @@
       140,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -536,8 +534,7 @@
       300,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -583,8 +580,7 @@
        0.533,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -624,8 +620,7 @@
        1.0,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -657,8 +652,7 @@
       148,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -704,8 +698,7 @@
        0.533,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -745,8 +738,7 @@
        0.847,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -778,8 +770,7 @@
       298,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -825,8 +816,7 @@
        0.533,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -866,8 +856,7 @@
        0.416,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -899,8 +888,7 @@
       230,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -946,8 +934,7 @@
        0.533,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -987,8 +974,7 @@
        0.847,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -1020,8 +1006,7 @@
       156,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -1067,8 +1052,7 @@
        0.533,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -1108,8 +1092,7 @@
        0.847,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -1141,8 +1124,7 @@
       176,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -1174,8 +1156,7 @@
       60,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -1830,8 +1811,7 @@
       80,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -2128,8 +2108,7 @@
        0.31,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -2557,8 +2536,7 @@
       92,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -2722,8 +2700,7 @@
       92,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -2887,8 +2864,7 @@
       80,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -3186,8 +3162,7 @@
        0.31,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -3369,8 +3344,7 @@
        0.769,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -3402,8 +3376,7 @@
       60,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -3681,8 +3654,7 @@
        0.769,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -3714,8 +3686,7 @@
       120,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -4219,8 +4190,7 @@
       130,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -4260,8 +4230,7 @@
        0.769,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -4293,8 +4262,7 @@
       40,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -4453,8 +4421,7 @@
       44,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -4486,8 +4453,7 @@
       44,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -4519,8 +4485,7 @@
       44,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -5356,8 +5321,7 @@
       40,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -5480,8 +5444,7 @@
       84,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -7015,8 +6978,7 @@
       40,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -7179,8 +7141,7 @@
       120,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -7426,8 +7387,7 @@
       88,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -7459,8 +7419,7 @@
       88,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -7492,8 +7451,7 @@
       50,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {

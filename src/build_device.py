@@ -602,10 +602,10 @@ for i, ln in enumerate(order):
 (OUTDIR / "src_presets_values.json").write_text(json.dumps(PRESET_VALUES, indent=1)) if "--dump-presets" in sys.argv else None
 
 def add_deps(patch):
-    # Decorative layers never take the mouse, so clicks always reach the controls.
+    # Decorative objects in the foreground never take the mouse, so clicks always reach the controls.
     for b in patch["patcher"]["boxes"]:
-        if b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment"):
-            b["box"]["ignoreclick"] = 1
+        if b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment") and not b["box"].get("background"):
+            b["box"]["ignoreclick"] = 1   # background objects keep the 28 Nov (Live-tested) attributes
     pics = sorted({b["box"]["pic"] for b in patch["patcher"]["boxes"] if b["box"]["maxclass"] == "fpic"})
     if pics:
         patch["patcher"]["dependency_cache"] = [{"name": n, "type": "PNG", "implicit": 1} for n in pics] + \

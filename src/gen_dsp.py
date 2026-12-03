@@ -180,8 +180,17 @@ def build():
     B.append("G_a = fa_s * 0.862; G_b = fb_s * 0.862;")
     # inputs -> volts (0 dBFS peak = 2 V, the manual's reference level)
     B.append("vs = 2 * drv_s;")
-    B.append("inA = ((insum > 0.5) ? 0.5 * (in1 + in2) : in1) * vs;")
-    B.append("inB = in2 * vs;")
+    # 2026-12-03: Drive above 0 dB adds an input saturator, tanh(g x) / g with g = drive gain, so peaks round
+    # off (+12 dB: warm; +24 dB: heavy). Works in both modes,
+    # with or without the CLIP quirk. At 0 dB or below it is bypassed, exactly as before.
+    # Make-up gain keeps a -12 dBFS peak at the same level, so Drive changes tone, not loudness. The saturator
+    # fades in over the first ~3.5 dB above 0 dB so there is no step.
+    B.append("dg = max(drv_s, 1);")
+    B.append("dw = clamp((dg - 1) * 2, 0, 1);")
+    B.append("dmk = 0.25 * dg / tanh(0.25 * dg);")
+    B.append("sinA = (insum > 0.5) ? 0.5 * (in1 + in2) : in1;")
+    B.append("inA = (sinA + dw * (tanh(dg * sinA) / dg * dmk - sinA)) * vs;")
+    B.append("inB = (in2 + dw * (tanh(dg * in2) / dg * dmk - in2)) * vs;")
     B.append("hA = fixdenorm(c_hp * (hp_ya + inA - hp_xa)); hp_xa = inA; hp_ya = hA;")
     B.append("hB = fixdenorm(c_hp * (hp_yb + inB - hp_xb)); hp_xb = inB; hp_yb = hB;")
     B.append("x_a = inA + wbw * (hA - inA);")

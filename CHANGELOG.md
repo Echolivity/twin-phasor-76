@@ -1,5 +1,9 @@
 # Changelog: Twin Phasor 76
 
+## Drive saturates; section frames and labels restored (2026-12-03, untested in Live)
+- **Drive now does something.** Before, it only raised the level into the op-amp clipping and took it back off afterwards, so at normal levels it was nearly silent (about 2 % distortion at +24 dB on a −18 dBFS signal). Above 0 dB it now feeds a saturator with make-up gain: on a −18 dBFS sine, +12 dB gives about 1.5 % distortion and +24 dB about 11–19 % and roughly +5 dB; loud peaks are rounded off. At 0 dB or below the sound is exactly as before, so default sets are unaffected; sets saved with Drive above 0 dB will sound more driven.
+- **Section frames and labels:** in Live they were missing in the two previous builds. Background panels and labels go back to the exact attributes of the 28 Nov build that showed them in Live (no ignoreclick on background objects).
+
 ## Native hero panel (2026-12-03, untested in Live)
 - After the owner's Live test of the image panel: knobs overlapped their values, Live drew dark rings around them, and the faceplate image hid the section frames and labels.
 - **Knobs:** back to Live's own dials, styled in the hero colours (navy track, blue arc for A, amber for B, cream needle and text). Live places the arc, name and value itself, so nothing overlaps, and LFO modulation rings show as usual.

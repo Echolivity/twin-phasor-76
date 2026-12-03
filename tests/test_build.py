@@ -270,8 +270,10 @@ for name, P in devs.items():
 for name, P in devs.items():
     deco = [b["box"] for b in P["boxes"] if b["box"].get("presentation")
             and b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment")]
-    bad = [f'{b["maxclass"]} {b["id"]}' for b in deco if b.get("ignoreclick") != 1]
-    rec("B19", f"{name}: all {len(deco)} decorative objects (knob images, panels, labels) ignore clicks",
+    # background layer: behind every control, attributes as in the Live-tested 28 Nov build (no ignoreclick);
+    # anything decorative in the foreground must ignore the mouse
+    bad = [f'{b["maxclass"]} {b["id"]}' for b in deco if (b.get("ignoreclick") == 1) == bool(b.get("background"))]
+    rec("B19", f"{name}: {len(deco)} decorative objects: background ones as Live-tested, foreground ones ignore clicks",
         not bad, ", ".join(bad[:6]) or "ok")
 
 failed = [r for r in results if r["status"] == "FAIL"]

@@ -104,8 +104,7 @@
       "angle": 270.0,
       "proportion": 0.5,
       "autogradient": 0
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -137,8 +136,7 @@
       180,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -184,8 +182,7 @@
        0.533,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -225,8 +222,7 @@
        0.847,
        1.0
       ]
-     },
-     "ignoreclick": 1
+     }
     }
    },
    {
@@ -258,8 +254,7 @@
       164,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -489,8 +484,7 @@
       40,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -787,8 +781,7 @@
       172,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {
@@ -820,8 +813,7 @@
       172,
       13
      ],
-     "background": 1,
-     "ignoreclick": 1
+     "background": 1
     }
    },
    {

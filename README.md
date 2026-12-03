@@ -107,7 +107,7 @@ PEDAL is a manual sweep position, standing in for the original C-100 pedal. Map 
 
 - **Mix:** 50% is the original's fixed blend.
 - **FULL WET:** removes the dry signal.
-- **Drive / Output:** shape and control the output level.
+- **Drive:** above 0 dB, saturates the input with make-up gain: warm at +12 dB, heavy at +24 dB. **Output:** final level.
 - **Out Mode:** Out A | Out B stereo, Out B mono, Out A mono, or A + B mono.
 - **IN A:** choose L or L+R.
 - **Route:** Track, Dry + Bus, or Bus only.
