@@ -70,8 +70,42 @@ def _blur(a, px):
 
 
 # ------------------------------------------------------------------ controls
+def hero_knob_frame(box, value, style, scale=2, sweep=SWEEP):
+    """Plain hero-style knob: navy dome, cream rim, amber pointer line, soft shadow.
+    No flutes, so it stays clean at small sizes."""
+    N = box * scale * SS
+    y, x = np.mgrid[0:N, 0:N].astype(float)
+    c = N / 2; R = N * 0.44
+    dx, dy = (x - c) / R, (y - c) / R
+    r = np.hypot(dx, dy)
+    ang = math.radians(-sweep + 2 * sweep * value)
+    img = np.zeros((N, N, 4))
+    sh = _blur((np.hypot(dx - 0.05, dy - 0.10) < 1.0).astype(float), N * 0.035) * 0.55
+    body = r < 1.0
+    rimw = max(0.09, 2.2 * SS * scale / R)               # about 1.1 px at 1x
+    rim = body & (r > 1.0 - rimw)
+    base = np.array(style.get("body", (24, 34, 79)), float) / 255
+    # gentle dome: lighter top-left, darker bottom-right
+    light = np.clip(0.5 - 0.35 * (dx * 0.55 + dy * 0.85), 0, 1)
+    col = base[None, None, :] * (0.78 + 0.55 * light[..., None])
+    col = np.where(rim[..., None], np.array(style.get("ring", (242, 234, 217)), float) / 255, col)
+    px, py = math.sin(ang), -math.cos(ang)
+    along = dx * px + dy * py; across = np.abs(dx * py - dy * px)
+    pw = max(0.07, 1.6 * SS * scale / R)
+    ptr = (along > 0.10) & (along < 1.0 - rimw * 1.2) & (across < pw)
+    col = np.where(ptr[..., None], np.array(style.get("pointer", (232, 185, 108)), float) / 255, col)
+    hub = r < 0.16
+    col = np.where(hub[..., None], np.array(style.get("pointer", (232, 185, 108)), float) / 255 * 0.85, col)
+    a = body.astype(float)
+    img[..., :3] = np.where(body[..., None], col, 0)
+    img[..., 3] = np.maximum(a, sh * (1 - a))
+    return img
+
+
 def knob_frame(box, value, flutes=30, cap=True, scale=2, sweep=SWEEP, rng=None, style=None):
     style = style or {}
+    if style.get("style") == "hero":
+        return hero_knob_frame(box, value, style, scale=scale, sweep=sweep)
     rng = rng or np.random.default_rng(11)
     N = box * scale * SS
     y, x = np.mgrid[0:N, 0:N].astype(float)
@@ -377,7 +411,8 @@ def faceplate(spec, outdir, scale=2):
 def render(spec, outdir):
     os.makedirs(outdir, exist_ok=True)
     pre = spec.get("prefix", "")
-    faceplate(spec, outdir)
+    if spec.get("faceplate", True):
+        faceplate(spec, outdir)
     kinds = sorted({kn["kind"] for kn in spec.get("knobs", {}).values()})
     for kind in kinds:
         box = knob_box(spec, kind)

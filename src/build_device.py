@@ -136,7 +136,7 @@ else:
     # Hardware panel, 2026-12-03: colours taken from assets/twin-phasor-76-hero.svg
     # (blue enamel face, cream legends, navy knobs with amber pointers, blue A / amber B).
     FACE_DARK, FACE_LITE, CASE = h("#26377e"), h("#4059b5"), h("#11152f")
-    SECTION, SECTION_LINE = h("#2e4294"), h("#f0e9d8")
+    SECTION, SECTION_LINE = h("#2b3d88"), h("#7f8cc4")     # opaque: Live may not honour alpha
     INK, INK2, CTRL, CTRL_LINE = h("#f4eddd"), h("#c9d5ff"), h("#101735"), h("#9aabe8")
     ACC_A = h("#8ea7ff")   # Phasor A: hero blue trace
     ACC_B = h("#e3b66a")   # Phasor B: hero amber trace
@@ -145,27 +145,36 @@ else:
     ON_N_INK = h("#f4eddd")
     ON_INK = h("#101735")
 TRACK = h("#3a3d43") if THEME == "classic" else h("#18224f")   # unlit part of dial arcs
-# Hardware-replica panel (graphite theme): rendered brushed-graphite faceplate with engraved
-# section frames and image knobs under the transparent live.dial graphics. Images
+# Hardware panel (default theme): native gradient face and section frames drawn by Max, plus
+# image knobs under the transparent live.dial graphics. Images
 # (tp76_*.png, 1x and @2x) are rendered by src/render_panel.py next to the devices.
-HW = THEME == "graphite"
+HW = False   # 2026-12-03: image knobs retired after the Live test. Live draws the dial's own arc, needle
+             # and value wherever it chooses (transparent colours render black), so pictures under the
+             # dials can't be lined up reliably. Native dials in the hero colours replace them;
+             # set True to bring the image knobs back for experiments.
 SPEC = {"prefix": "tp76_", "W": 1144, "H": 169, "screws": False, "knobs": {}, "frames": [],
         "knob_boxes": {}, "finish": {"base": (38, 55, 126), "base_top": (64, 89, 181), "texture": "painted",
                                      "legend": (244, 237, 221), "dim": (243, 234, 216), "rule": (240, 233, 216)},
-        "knob": {"body": (24, 34, 79), "ring": (242, 234, 217), "pointer": (232, 185, 108), "cap": False}}
+        "knob": {"style": "hero", "body": (24, 34, 79), "ring": (242, 234, 217), "pointer": (232, 185, 108)},
+        "faceplate": False}
 RSPEC = {"prefix": "tp76ret_", "W": 200, "H": 169, "screws": False, "knobs": {}, "frames": [],
-         "knob_boxes": {}, "finish": dict(SPEC["finish"]), "knob": dict(SPEC["knob"])}
+         "knob_boxes": {}, "finish": dict(SPEC["finish"]), "knob": dict(SPEC["knob"]), "faceplate": False}
 CUR = [SPEC]              # spec of the device being built
+
+
+KNOB_NAME, KNOB_VALUE = 13, 13           # Live draws a 9 pt dial name/value in ~12 px bands
+KNOB_BANDS = KNOB_NAME + KNOB_VALUE
 
 
 def hw_knob(d, x, y, w, h_, mn, mx, exp, key):
     """image knob centred between a live.dial's name and value; returns the fpic id
     (added before the dial by the caller's ordering helper)."""
     spec = CUR[0]
-    box = int(max(22, min(w - 4, h_ - 26))) // 2 * 2
+    box = int(max(18, min(w - 6, h_ - KNOB_BANDS))) // 2 * 2
     kind = f"k{box}"
     spec["knob_boxes"][kind] = box
-    spec["knobs"][key] = {"cx": x + w / 2, "cy": y + h_ / 2 + 2, "kind": kind, "scale": "none"}
+    top = y + KNOB_NAME + (h_ - KNOB_BANDS - box) / 2      # centred in the free band
+    spec["knobs"][key] = {"cx": x + w / 2, "cy": top + box / 2, "kind": kind, "scale": "none"}
     return box
 CLEAR = [0, 0, 0, 0]
 FONT, FONT_B = "Ableton Sans Medium", "Ableton Sans Bold"
@@ -265,6 +274,14 @@ def fill(c):
     return {"type": "color", "color": c}
 
 
+def face_fill():
+    """hero faceplate: FACE_LITE at the top fading to FACE_DARK (classic: flat)."""
+    if THEME == "classic":
+        return fill(FACE_DARK)
+    return {"type": "gradient", "color": FACE_DARK, "color1": FACE_LITE, "color2": FACE_DARK,
+            "angle": 270.0, "proportion": 0.5, "autogradient": 0}
+
+
 def rect(x, y, w, h_, color, r=0, border=None):
     kw = dict(bgcolor=color, rounded=r, bgfillcolor=fill(color))
     if border:
@@ -278,10 +295,7 @@ def label(x, y, w, text, size=8.5, just=0, color=None, bold=False):
 
 
 def section(x, w, title, acc):
-    if HW:
-        CUR[0]["frames"].append((x, TOP, w, BOT - TOP))
-    else:
-        rect(x, TOP, w, BOT - TOP, SECTION, r=6, border=SECTION_LINE)
+    rect(x, TOP, w, BOT - TOP, SECTION, r=6, border=SECTION_LINE)
     rect(x + 8, TOP + 7, 3, 11, acc, r=1)
     label(x + 15, TOP + 5, w - 20, title, size=10, color=INK, bold=True)
 
@@ -372,11 +386,7 @@ def led(x, y, gen_outlet, acc):
 
 
 TOP, BOT = 24, 165
-add(ui.panel("bg_face", [0, 0, W, H], bgcolor=FACE_DARK, bgfillcolor=fill(FACE_DARK)))
-if HW:
-    boxes[-1]["box"]["background"] = 1          # fallback backing, covered by the faceplate
-    label(300, 70, 600, "Panel images not found: keep the tp76_*.png files next to the .amxd, or Freeze the device in Max.", 9)
-    deco({"box": hwpanel.fpic_box("hw_face", hwpanel.image_name(SPEC, "faceplate"), [0, 0, W, H], (1400, 10))})
+add(ui.panel("bg_face", [0, 0, W, H], bgcolor=FACE_DARK, bgfillcolor=face_fill()))
 boxes[-1]["box"]["background"] = 1
 # header strip
 label(10, 4, 140, "TWIN PHASOR 76", size=11, color=INK, bold=True)
@@ -592,7 +602,7 @@ for i, ln in enumerate(order):
 (OUTDIR / "src_presets_values.json").write_text(json.dumps(PRESET_VALUES, indent=1)) if "--dump-presets" in sys.argv else None
 
 def add_deps(patch):
-    # Decorative layers never take the mouse: with the faceplate image in place, clicks must reach the controls.
+    # Decorative layers never take the mouse, so clicks always reach the controls.
     for b in patch["patcher"]["boxes"]:
         if b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment"):
             b["box"]["ignoreclick"] = 1
@@ -613,10 +623,9 @@ stamp(patch)
 boxes, lines = [], []
 _py[0] = 500
 RW = 200
-deco(ui.panel("bg_face", [0, 0, RW, H], bgcolor=FACE_DARK, bgfillcolor=fill(FACE_DARK)))
+deco(ui.panel("bg_face", [0, 0, RW, H], bgcolor=FACE_DARK, bgfillcolor=face_fill()))
 if HW:
     CUR[0] = RSPEC
-    deco({"box": hwpanel.fpic_box("hw_face", hwpanel.image_name(RSPEC, "faceplate"), [0, 0, RW, H], (1400, 10))})
 label(10, 4, 180, "TWIN PHASOR RETURN", size=11, color=INK, bold=True)
 group(8, RW - 16, "LEGACY BUS")
 PIN = add(newobj("plugin", "plugin~", numinlets=1, numoutlets=2, outlettype=["signal", "signal"], patching_rect=[30, 250, 60, 22]))

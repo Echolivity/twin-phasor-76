@@ -1,5 +1,11 @@
 # Changelog: Twin Phasor 76
 
+## Native hero panel (2026-12-03, untested in Live)
+- After the owner's Live test of the image panel: knobs overlapped their values, Live drew dark rings around them, and the faceplate image hid the section frames and labels.
+- **Knobs:** back to Live's own dials, styled in the hero colours (navy track, blue arc for A, amber for B, cream needle and text). Live places the arc, name and value itself, so nothing overlaps, and LFO modulation rings show as usual.
+- **Faceplate:** drawn natively: a blue gradient backing with opaque section frames. No PNG files are needed any more; the .amxd works on its own.
+- Every colour is opaque, because Live appears to draw transparent colours as black. Test B18 now checks for native, fully visible dials; B19 still checks that decorative layers ignore clicks.
+
 ## Hero colours and click fix (2026-12-03, untested in Live)
 - **Fix:** with the hardware panel, no control could be moved in Live (owner report, 3 Dec). Every decorative layer (faceplate and knob images, panels, labels) now ignores the mouse, so clicks reach the controls. New test B19.
 - Faceplate, knobs and Live-drawn controls now use the colours of `assets/twin-phasor-76-hero.svg`: blue enamel face (#4059b5 to #26377e), cream legends, navy knobs with amber pointers, blue for Phasor A (#8ea7ff), amber for Phasor B (#e3b66a), navy recessed fields. `src/hwpanel.py` gains an optional vertical face gradient and knob colours. `--theme classic` is unchanged.

@@ -253,41 +253,25 @@ for m in sorted(msgs, key=lambda b: b["patching_rect"][0]):
 rec("B17", f"Starting points menu: non-parameter, {len(PRESETS)} complete in-range presets, Route/Bus untouched", not issues,
     "; ".join(issues[:5]) or f"{len(order)} controls per preset")
 
-# --- B18 hardware panel: image knob under every dial, faceplate behind everything --------------
+# --- B18 knobs are Live's own dials, fully visible: no pictures, no transparent dial colours ------------------
 for name, P in devs.items():
-    bx = {b["box"]["id"]: b["box"] for b in P["boxes"]}
-    order = [b["box"]["id"] for b in P["boxes"]]
-    up = {}
-    for l in P["lines"]:
-        up.setdefault(tuple(l["patchline"]["destination"]), []).append(l["patchline"]["source"][0])
-    issues = []
-    face = [b for b in bx.values() if b["maxclass"] == "fpic" and b.get("background") == 1]
-    if len(face) != 1 or face[0]["presentation_rect"][:2] != [0, 0]:
-        issues.append("faceplate")
-    for d in [b for b in bx.values() if b["maxclass"] == "live.dial"]:
-        pics = [b for b in bx.values() if b["maxclass"] == "fpic" and (b["id"], 0) in up
-                and bx[up[(b["id"], 0)][0]].get("text") == "prepend offset 0"
-                and up[(up[(b["id"], 0)][0], 0)][0] in bx
-                and up.get((up[(up[(b["id"], 0)][0], 0)][0], 0), [None])[0] == d["id"]]
-        if len(pics) != 1:
-            issues.append(f"{d['varname']}: no image"); continue
-        k, dr = pics[0]["presentation_rect"], d["presentation_rect"]
-        if not (abs(k[0] + k[2] / 2 - dr[0] - dr[2] / 2) < 0.11 and order.index(pics[0]["id"]) < order.index(d["id"])
-                and d["dialcolor"] == [0, 0, 0, 0]):
-            issues.append(f"{d['varname']}: placement/order/colour")
-    for b in [b for b in bx.values() if b["maxclass"] == "fpic"]:
-        for n in (b["pic"], b["pic"].replace(".png", "@2x.png")):
-            if not (ROOT / n).exists():
-                issues.append(f"missing {n}")
-    rec("B18", f"{name}: hardware panel, image knob under every dial (drawn first, driven by it), images present",
-        not issues, "; ".join(issues) or "ok")
+    bx = [b["box"] for b in P["boxes"]]
+    issues = [f'picture {b.get("pic")}' for b in bx if b["maxclass"] == "fpic"]
+    for d in [b for b in bx if b["maxclass"] == "live.dial"]:
+        for c in ("activedialcolor", "dialcolor", "needlecolor", "activeneedlecolor", "textcolor"):
+            if c in d and len(d[c]) == 4 and d[c][3] < 1:
+                issues.append(f"{d['varname']}: {c} not opaque")
+        if not (d.get("showname", 1) and d.get("shownumber", 1)):
+            issues.append(f"{d['varname']}: name or value hidden")
+    rec("B18", f"{name}: native dials in the panel colours, every name and value shown, no image knobs",
+        not issues, "; ".join(issues[:6]) or "ok")
 
 # --- B19 clicks reach the controls: every decorative layer ignores the mouse --------------------------------
 for name, P in devs.items():
     deco = [b["box"] for b in P["boxes"] if b["box"].get("presentation")
             and b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment")]
     bad = [f'{b["maxclass"]} {b["id"]}' for b in deco if b.get("ignoreclick") != 1]
-    rec("B19", f"{name}: all {len(deco)} decorative objects (faceplate, knob images, panels, labels) ignore clicks",
+    rec("B19", f"{name}: all {len(deco)} decorative objects (knob images, panels, labels) ignore clicks",
         not bad, ", ".join(bad[:6]) or "ok")
 
 failed = [r for r in results if r["status"] == "FAIL"]
