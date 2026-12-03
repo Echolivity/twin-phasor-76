@@ -73,9 +73,9 @@
      ],
      "mode": 0,
      "bgcolor": [
-      0.106,
-      0.11,
-      0.122,
+      0.149,
+      0.216,
+      0.494,
       1.0
      ],
      "border": 0,
@@ -84,12 +84,13 @@
      "bgfillcolor": {
       "type": "color",
       "color": [
-       0.106,
-       0.11,
-       0.122,
+       0.149,
+       0.216,
+       0.494,
        1.0
       ]
-     }
+     },
+     "ignoreclick": 1
     }
    },
    {
@@ -113,7 +114,8 @@
       200,
       169
      ],
-     "background": 1
+     "background": 1,
+     "ignoreclick": 1
     }
    },
    {
@@ -125,9 +127,9 @@
      "fontname": "Ableton Sans Bold",
      "fontsize": 11,
      "textcolor": [
-      0.922,
-      0.922,
-      0.91,
+      0.957,
+      0.929,
+      0.867,
       1.0
      ],
      "text": "TWIN PHASOR RETURN",
@@ -145,7 +147,8 @@
       180,
       13
      ],
-     "background": 1
+     "background": 1,
+     "ignoreclick": 1
     }
    },
    {
@@ -169,9 +172,9 @@
      ],
      "mode": 0,
      "bgcolor": [
-      0.78,
-      0.796,
-      0.82,
+      0.953,
+      0.918,
+      0.847,
       1.0
      ],
      "border": 0,
@@ -180,12 +183,13 @@
      "bgfillcolor": {
       "type": "color",
       "color": [
-       0.78,
-       0.796,
-       0.82,
+       0.953,
+       0.918,
+       0.847,
        1.0
       ]
-     }
+     },
+     "ignoreclick": 1
     }
    },
    {
@@ -197,9 +201,9 @@
      "fontname": "Ableton Sans Bold",
      "fontsize": 10,
      "textcolor": [
-      0.922,
-      0.922,
-      0.91,
+      0.957,
+      0.929,
+      0.867,
       1.0
      ],
      "text": "LEGACY BUS",
@@ -217,7 +221,8 @@
       164,
       13
      ],
-     "background": 1
+     "background": 1,
+     "ignoreclick": 1
     }
    },
    {
@@ -427,9 +432,9 @@
      "fontname": "Ableton Sans Medium",
      "fontsize": 8.5,
      "textcolor": [
-      0.557,
-      0.576,
-      0.608,
+      0.788,
+      0.835,
+      1.0,
       1.0
      ],
      "text": "BUS",
@@ -447,7 +452,8 @@
       40,
       13
      ],
-     "background": 1
+     "background": 1,
+     "ignoreclick": 1
     }
    },
    {
@@ -500,33 +506,33 @@
       }
      },
      "bgcolor": [
-      0.169,
-      0.18,
-      0.2,
+      0.063,
+      0.09,
+      0.208,
       1.0
      ],
      "activebgcolor": [
-      0.169,
-      0.18,
-      0.2,
+      0.063,
+      0.09,
+      0.208,
       1.0
      ],
      "textcolor": [
-      0.922,
-      0.922,
-      0.91,
+      0.957,
+      0.929,
+      0.867,
       1.0
      ],
      "activetextcolor": [
-      0.922,
-      0.922,
-      0.91,
+      0.957,
+      0.929,
+      0.867,
       1.0
      ],
      "tricolor": [
-      0.78,
-      0.796,
-      0.82,
+      0.953,
+      0.918,
+      0.847,
       1.0
      ],
      "fontname": "Ableton Sans Medium",
@@ -553,7 +559,8 @@
       500,
       28,
       28
-     ]
+     ],
+     "ignoreclick": 1
     }
    },
    {
@@ -614,9 +621,9 @@
       0
      ],
      "focusbordercolor": [
-      0.78,
-      0.796,
-      0.82,
+      0.953,
+      0.918,
+      0.847,
       1.0
      ],
      "dialcolor": [
@@ -632,9 +639,9 @@
       0
      ],
      "textcolor": [
-      0.922,
-      0.922,
-      0.91,
+      0.957,
+      0.929,
+      0.867,
       1.0
      ],
      "fontname": "Ableton Sans Medium",
@@ -728,52 +735,52 @@
       }
      },
      "bgcolor": [
-      0.169,
-      0.18,
-      0.2,
+      0.063,
+      0.09,
+      0.208,
       1.0
      ],
      "bgoncolor": [
-      0.78,
-      0.796,
-      0.82,
+      0.953,
+      0.918,
+      0.847,
       1.0
      ],
      "textcolor": [
-      0.922,
-      0.922,
-      0.91,
+      0.957,
+      0.929,
+      0.867,
       1.0
      ],
      "textoncolor": [
-      0.169,
-      0.18,
-      0.2,
+      0.063,
+      0.09,
+      0.208,
       1.0
      ],
      "rounded": 3.0,
      "activebgcolor": [
-      0.169,
-      0.18,
-      0.2,
+      0.063,
+      0.09,
+      0.208,
       1.0
      ],
      "activebgoncolor": [
-      0.78,
-      0.796,
-      0.82,
+      0.953,
+      0.918,
+      0.847,
       1.0
      ],
      "activetextcolor": [
-      0.922,
-      0.922,
-      0.91,
+      0.957,
+      0.929,
+      0.867,
       1.0
      ],
      "activetextoncolor": [
-      0.169,
-      0.18,
-      0.2,
+      0.063,
+      0.09,
+      0.208,
       1.0
      ]
     }
@@ -787,9 +794,9 @@
      "fontname": "Ableton Sans Medium",
      "fontsize": 8,
      "textcolor": [
-      0.557,
-      0.576,
-      0.608,
+      0.788,
+      0.835,
+      1.0,
       1.0
      ],
      "text": "send~ between devices is unsupported;",
@@ -807,7 +814,8 @@
       172,
       13
      ],
-     "background": 1
+     "background": 1,
+     "ignoreclick": 1
     }
    },
    {
@@ -819,9 +827,9 @@
      "fontname": "Ableton Sans Medium",
      "fontsize": 8,
      "textcolor": [
-      0.557,
-      0.576,
-      0.608,
+      0.788,
+      0.835,
+      1.0,
       1.0
      ],
      "text": "prefer Audio From > Twin Phasor 3/4.",
@@ -839,7 +847,8 @@
       172,
       13
      ],
-     "background": 1
+     "background": 1,
+     "ignoreclick": 1
     }
    },
    {

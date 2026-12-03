@@ -282,6 +282,14 @@ for name, P in devs.items():
     rec("B18", f"{name}: hardware panel, image knob under every dial (drawn first, driven by it), images present",
         not issues, "; ".join(issues) or "ok")
 
+# --- B19 clicks reach the controls: every decorative layer ignores the mouse --------------------------------
+for name, P in devs.items():
+    deco = [b["box"] for b in P["boxes"] if b["box"].get("presentation")
+            and b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment")]
+    bad = [f'{b["maxclass"]} {b["id"]}' for b in deco if b.get("ignoreclick") != 1]
+    rec("B19", f"{name}: all {len(deco)} decorative objects (faceplate, knob images, panels, labels) ignore clicks",
+        not bad, ", ".join(bad[:6]) or "ok")
+
 failed = [r for r in results if r["status"] == "FAIL"]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 if "--json" in sys.argv:

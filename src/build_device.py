@@ -133,25 +133,28 @@ if THEME == "classic":
     ON_N_INK = h("#151618")
     ON_INK = h("#151618")
 else:
-    FACE_DARK, FACE_LITE, CASE = h("#1b1c1f"), h("#1b1c1f"), h("#121315")
-    SECTION, SECTION_LINE = h("#232529"), h("#2e3136")
-    INK, INK2, CTRL, CTRL_LINE = h("#ebebe8"), h("#8e939b"), h("#2b2e33"), h("#3a3e45")
-    ACC_A = h("#6aa2dc")   # Phasor A: restrained cool blue
-    ACC_B = h("#e0a250")   # Phasor B: restrained warm amber
-    ACC_N = h("#c7cbd1")   # shared / global: neutral (arcs, focus)
-    ON_N = h("#5b616b")    # neutral switch "on" fill: lifted grey, not white
-    ON_N_INK = h("#ebebe8")
-    ON_INK = h("#141517")
-TRACK = h("#3a3d43")       # unlit part of dial arcs
+    # Hardware panel, 2026-12-03: colours taken from assets/twin-phasor-76-hero.svg
+    # (blue enamel face, cream legends, navy knobs with amber pointers, blue A / amber B).
+    FACE_DARK, FACE_LITE, CASE = h("#26377e"), h("#4059b5"), h("#11152f")
+    SECTION, SECTION_LINE = h("#2e4294"), h("#f0e9d8")
+    INK, INK2, CTRL, CTRL_LINE = h("#f4eddd"), h("#c9d5ff"), h("#101735"), h("#9aabe8")
+    ACC_A = h("#8ea7ff")   # Phasor A: hero blue trace
+    ACC_B = h("#e3b66a")   # Phasor B: hero amber trace
+    ACC_N = h("#f3ead8")   # shared / global: cream
+    ON_N = h("#4059b5")    # neutral switch "on" fill: lifted panel blue
+    ON_N_INK = h("#f4eddd")
+    ON_INK = h("#101735")
+TRACK = h("#3a3d43") if THEME == "classic" else h("#18224f")   # unlit part of dial arcs
 # Hardware-replica panel (graphite theme): rendered brushed-graphite faceplate with engraved
 # section frames and image knobs under the transparent live.dial graphics. Images
 # (tp76_*.png, 1x and @2x) are rendered by src/render_panel.py next to the devices.
 HW = THEME == "graphite"
 SPEC = {"prefix": "tp76_", "W": 1144, "H": 169, "screws": False, "knobs": {}, "frames": [],
-        "knob_boxes": {}, "finish": {"base": (40, 42, 46), "texture": "brushed", "legend": (235, 235, 232),
-                                     "rule": (70, 74, 80)}}
+        "knob_boxes": {}, "finish": {"base": (38, 55, 126), "base_top": (64, 89, 181), "texture": "painted",
+                                     "legend": (244, 237, 221), "dim": (243, 234, 216), "rule": (240, 233, 216)},
+        "knob": {"body": (24, 34, 79), "ring": (242, 234, 217), "pointer": (232, 185, 108), "cap": False}}
 RSPEC = {"prefix": "tp76ret_", "W": 200, "H": 169, "screws": False, "knobs": {}, "frames": [],
-         "knob_boxes": {}, "finish": dict(SPEC["finish"])}
+         "knob_boxes": {}, "finish": dict(SPEC["finish"]), "knob": dict(SPEC["knob"])}
 CUR = [SPEC]              # spec of the device being built
 
 
@@ -589,6 +592,10 @@ for i, ln in enumerate(order):
 (OUTDIR / "src_presets_values.json").write_text(json.dumps(PRESET_VALUES, indent=1)) if "--dump-presets" in sys.argv else None
 
 def add_deps(patch):
+    # Decorative layers never take the mouse: with the faceplate image in place, clicks must reach the controls.
+    for b in patch["patcher"]["boxes"]:
+        if b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment"):
+            b["box"]["ignoreclick"] = 1
     pics = sorted({b["box"]["pic"] for b in patch["patcher"]["boxes"] if b["box"]["maxclass"] == "fpic"})
     if pics:
         patch["patcher"]["dependency_cache"] = [{"name": n, "type": "PNG", "implicit": 1} for n in pics] + \

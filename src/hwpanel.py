@@ -70,7 +70,8 @@ def _blur(a, px):
 
 
 # ------------------------------------------------------------------ controls
-def knob_frame(box, value, flutes=30, cap=True, scale=2, sweep=SWEEP, rng=None):
+def knob_frame(box, value, flutes=30, cap=True, scale=2, sweep=SWEEP, rng=None, style=None):
+    style = style or {}
     rng = rng or np.random.default_rng(11)
     N = box * scale * SS
     y, x = np.mgrid[0:N, 0:N].astype(float)
@@ -88,7 +89,10 @@ def knob_frame(box, value, flutes=30, cap=True, scale=2, sweep=SWEEP, rng=None):
     ridge = np.where(r > 0.80, 0.35 * np.sin(flutes * (th - ang)) * t, 0)
     gx += ridge * (dy / (r + 1e-9)); gy += -ridge * (dx / (r + 1e-9))
     n = np.dstack([-gx, -gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    col = _shade(n, np.array([0.055, 0.055, 0.06]), np.array([0.55, 0.55, 0.58]), 28)
+    bodyc = np.array(style.get("body", (14, 14, 15)), float) / 255
+    col = _shade(n, bodyc, np.array([0.55, 0.55, 0.58]), 28)
+    if "ring" in style:   # thin coloured outline at the fluted edge
+        col = np.where(((r > edge - 0.07) & body)[..., None], np.array(style["ring"], float) / 255 * 0.92, col)
     col += (np.clip(1 - np.hypot(dx + 0.25, dy + 0.35) / 0.9, 0, 1) ** 2 * 0.10)[..., None] * (r <= 0.80)[..., None]
     if cap:
         spin = 0.62 + 0.22 * np.cos(2 * (th - math.radians(-35))) + 0.04 * np.sin(r * 260 + rng.normal(0, 0.3, r.shape))
@@ -99,7 +103,8 @@ def knob_frame(box, value, flutes=30, cap=True, scale=2, sweep=SWEEP, rng=None):
     along = dx * px + dy * py; across = np.abs(dx * py - dy * px)
     lo = 0.56 if cap else 0.18
     ptr = (along > lo) & (along < 0.86) & (across < 0.045)
-    col = np.where(ptr[..., None], np.array([0.94, 0.93, 0.88]), col)
+    ptr = ptr | ((across < 0.065) & (along > lo) & (along < 0.86) & ("pointer" in style))
+    col = np.where(ptr[..., None], np.array(style.get("pointer", (240, 237, 224)), float) / 255, col)
     a = body.astype(float)
     img[..., :3] = np.where(body[..., None], col, 0)
     img[..., 3] = np.maximum(a, img[..., 3] * (1 - a))
@@ -250,8 +255,13 @@ def faceplate(spec, outdir, scale=2):
         tex = np.asarray(Image.fromarray(((noise * 30 + 128).clip(0, 255)).astype(np.uint8)).resize((Wn, Hn), Image.BILINEAR), float) / 255 - 0.5
         tex *= 0.05
     yy = np.mgrid[0:Hn, 0:Wn][0].astype(float)
-    shade = 1 + 0.18 * (1 - yy / Hn) - 0.09
-    img = np.dstack([np.clip(base[i] * shade + tex * (0.3 + base[i]), 0, 1) for i in range(3)] + [np.ones_like(yy)])
+    if "base_top" in fin:   # optional vertical gradient: base_top at the top edge, base at the bottom
+        top = np.array(fin["base_top"], float) / 255; f = (yy / Hn)[..., None]
+        grad = top * (1 - f) + base * f
+        img = np.dstack([np.clip(grad[..., i] + tex * (0.3 + grad[..., i]), 0, 1) for i in range(3)] + [np.ones_like(yy)])
+    else:
+        shade = 1 + 0.18 * (1 - yy / Hn) - 0.09
+        img = np.dstack([np.clip(base[i] * shade + tex * (0.3 + base[i]), 0, 1) for i in range(3)] + [np.ones_like(yy)])
     e = int(1.5 * k)
     img[:e, :, :3] += 0.10; img[-e:, :, :3] -= 0.04
     img[:, :e, :3] += 0.05; img[:, -e:, :3] -= 0.03
@@ -372,7 +382,9 @@ def render(spec, outdir):
     for kind in kinds:
         box = knob_box(spec, kind)
         fl = {"big": 30, "mid": 26, "small": 22, "trim": 18}.get(kind, max(18, min(30, box // 2)))
-        strip = np.concatenate([knob_frame(box, v, flutes=fl, cap=(kind != "trim")) for v in np.linspace(0, 1, 101)], 0)
+        ks = spec.get("knob", {})
+        strip = np.concatenate([knob_frame(box, v, flutes=fl, cap=(kind != "trim") and ks.get("cap", True), style=ks)
+                                for v in np.linspace(0, 1, 101)], 0)
         _save(strip, outdir, f"{pre}knob_{kind}")
     for rname, r in spec.get("rotary", {}).items():
         _save(np.concatenate([chicken_frame(r["box"], a) for a in rotary_angles(r)], 0), outdir, f"{pre}rotary_{rname}")

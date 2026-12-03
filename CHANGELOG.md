@@ -1,5 +1,9 @@
 # Changelog: Twin Phasor 76
 
+## Hero colours and click fix (2026-12-03, untested in Live)
+- **Fix:** with the hardware panel, no control could be moved in Live (owner report, 3 Dec). Every decorative layer (faceplate and knob images, panels, labels) now ignores the mouse, so clicks reach the controls. New test B19.
+- Faceplate, knobs and Live-drawn controls now use the colours of `assets/twin-phasor-76-hero.svg`: blue enamel face (#4059b5 to #26377e), cream legends, navy knobs with amber pointers, blue for Phasor A (#8ea7ff), amber for Phasor B (#e3b66a), navy recessed fields. `src/hwpanel.py` gains an optional vertical face gradient and knob colours. `--theme classic` is unchanged.
+
 ## Hardware-replica panel (2026-12-03, untested in Live)
 - Graphite theme: rendered brushed-graphite faceplate with engraved section frames; every dial is an image knob (black, spun-aluminium cap) under the transparent live.dial graphics, whose names and values still show. The A/B colour coding, tabs, buttons, menus and readouts are unchanged; so are DSP, parameters, ids and banks.
 - Images `tp76_*.png` / `tp76ret_*.png` (1x and @2x) are rendered by `src/render_panel.py` with the shared `src/hwpanel.py` and sit next to the devices. `--theme classic` builds are unchanged.
