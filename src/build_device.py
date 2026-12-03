@@ -668,6 +668,14 @@ def add_deps(patch):
         b["box"].pop("ignoreclick", None)
     rest = [b for b in bx if b not in deco]
     bx[:] = rest + deco[::-1]
+    # Attributes Max does not know: Live's Max console printed 'live.text: doesn't understand "textoncolor"'
+    # and 'live.menu: doesn't understand "bgcolor"' on load (owner's PC, 3 Dec 2026). activetextoncolor and
+    # activebgcolor carry the same colours.
+    for b in bx:
+        if b["box"]["maxclass"] == "live.text":
+            b["box"].pop("textoncolor", None)
+        if b["box"]["maxclass"] == "live.menu":
+            b["box"].pop("bgcolor", None)
     pics = sorted({b["box"]["pic"] for b in patch["patcher"]["boxes"] if b["box"]["maxclass"] == "fpic"})
     if pics:
         patch["patcher"]["dependency_cache"] = [{"name": n, "type": "PNG", "implicit": 1} for n in pics] + \

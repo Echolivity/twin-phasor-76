@@ -281,6 +281,13 @@ for name, P in devs.items():
     rec("B19", f"{name}: {len(deco_i)} decorative objects in the background, listed after all controls, face last",
         not bad, ", ".join(bad[:6]) or "ok")
 
+# --- B20 no attributes Max rejects (seen in Live's Max console, 3 Dec 2026) --------------------------------
+for name, P in devs.items():
+    bad = [f'{b["box"]["maxclass"]} {b["box"].get("varname")}: {k}' for b in P["boxes"]
+           for k in ("textoncolor", "bgcolor") if k in b["box"]
+           and (b["box"]["maxclass"], k) in (("live.text", "textoncolor"), ("live.menu", "bgcolor"))]
+    rec("B20", f"{name}: no live.text textoncolor or live.menu bgcolor attributes", not bad, ", ".join(bad[:4]) or "ok")
+
 failed = [r for r in results if r["status"] == "FAIL"]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 if "--json" in sys.argv:
