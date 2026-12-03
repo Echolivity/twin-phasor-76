@@ -1,5 +1,11 @@
 # Changelog: Twin Phasor 76
 
+## Bi-Phase look with depth (2026-12-03, untested in Live)
+- New default theme `biphase` (owner's choice: vintage Bi-Phase): blue enamel face shaded top to bottom, brushed-silver rack ears, raised section plates (drop shadow, shaded fill, white outline, top highlight), charcoal switch blocks with lever colours when on (light blue A, cream B, white shared).
+- Black knob caps with a silver rim and drop shadow sit inside each dial's arc.
+- Layout re-fitted to how Live really draws dials: one fixed size (about 26 px arc, centred 29.5 px below the top of the control), measured on the owner's Live 12 screenshots. The dial rectangles are now 56 px tall, so values no longer run off the bottom (Mod Lo / Mod Hi) or collide with labels (Pedal); MODERN RANGE moved to the right-hand column. `tests/preview_layout.py` now draws dials the same way, and draws gradients.
+- `--theme graphite` (hero blue) and `--theme classic` still build.
+
 ## Drive saturates; section frames and labels restored (2026-12-03, untested in Live)
 - **Drive now does something.** Before, it only raised the level into the op-amp clipping and took it back off afterwards, so at normal levels it was nearly silent (about 2 % distortion at +24 dB on a −18 dBFS signal). Above 0 dB it now feeds a saturator with make-up gain: on a −18 dBFS sine, +12 dB gives about 1.5 % distortion and +24 dB about 11–19 % and roughly +5 dB; loud peaks are rounded off. At 0 dB or below the sound is exactly as before, so default sets are unaffected; sets saved with Drive above 0 dB will sound more driven.
 - **Section frames and labels:** in Live they were missing in the two previous builds. Background panels and labels go back to the exact attributes of the 28 Nov build that showed them in Live (no ignoreclick on background objects).

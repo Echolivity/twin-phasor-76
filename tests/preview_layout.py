@@ -64,7 +64,19 @@ for b in order:
     if mc == "panel":
         bf = b.get("bgfillcolor", {})
         r = b.get("rounded", 0) * S / 2
-        if bf.get("color", [0, 0, 0, 0])[3] > 0:
+        if bf.get("type") == "gradient":   # vertical: color1 at the top, color2 at the bottom
+            from PIL import Image as _I, ImageDraw as _D
+            c1, c2 = bf["color1"], bf["color2"]
+            gw, gh = max(int(w), 1), max(int(h), 1)
+            g = _I.new("RGBA", (gw, gh))
+            gd = _D.Draw(g)
+            for yy in range(gh):
+                t = yy / max(gh - 1, 1)
+                gd.line([(0, yy), (gw, yy)], fill=col([c1[i] + (c2[i] - c1[i]) * t for i in range(3)] + [1]))
+            m = _I.new("L", (gw, gh), 0)
+            _D.Draw(m).rounded_rectangle([0, 0, gw - 1, gh - 1], radius=r, fill=255)
+            im.paste(g, (int(x), int(y)), m)
+        elif bf.get("color", [0, 0, 0, 0])[3] > 0:
             d.rounded_rectangle([x, y, x + w, y + h], radius=r, fill=col(bf["color"]))
         if b.get("border"):
             d.rounded_rectangle([x, y, x + w, y + h], radius=r, outline=col(b["bordercolor"]), width=2)
@@ -82,8 +94,10 @@ for b in order:
         frac = ((val - lo) / (hi - lo)) ** (1 / e) if hi > lo else 0
         fs = int(9 * S * 0.95)
         text_c(x + w / 2, y, v["parameter_shortname"], col(b["textcolor"]), F(fs))
-        rad = min(w, h - 2 * fs - 6) / 2 - 2
-        cx, cy = x + w / 2, y + fs + 4 + rad + 2
+        # as Live draws it (owner's Live 12 screenshots, 3 Dec 2026): a fixed ~26 px arc centred 29.5 px
+        # below the top of the rectangle, the value right under it, whatever the rectangle's size
+        rad = 12 * S
+        cx, cy = x + w / 2, y + 29.5 * S
         box = [cx - rad, cy - rad, cx + rad, cy + rad]
         d.arc(box, 135, 405, fill=col(b["dialcolor"]), width=int(3 * S))
         a1 = 135 + 270 * frac
@@ -92,7 +106,7 @@ for b in order:
         ang = math.radians(a1)
         d.line([cx + math.cos(ang) * rad * 0.25, cy + math.sin(ang) * rad * 0.25,
                 cx + math.cos(ang) * rad * 0.95, cy + math.sin(ang) * rad * 0.95], fill=col(b["needlecolor"]), width=S * 2)
-        text_c(x + w / 2, y + h - fs - 2, fmt(v, val), col(b["textcolor"]), F(fs))
+        text_c(x + w / 2, cy + rad + 2 * S, fmt(v, val), col(b["textcolor"]), F(fs))
     elif mc == "live.tab":
         opts = v["parameter_enum"]; n = len(opts); on = v.get("parameter_initial", [0])[0]
         for i, o in enumerate(opts):

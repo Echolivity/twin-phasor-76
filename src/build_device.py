@@ -122,9 +122,22 @@ import hwpanel
 # ---------------- palette ----------------
 # UI redesign (2026-11-18): graphite body, functional accents. The S3 Bi-Phase palette is kept
 # as THEME "classic" (python3 src/build_device.py --theme classic).
-THEME = sys.argv[sys.argv.index("--theme") + 1] if "--theme" in sys.argv else "graphite"
+THEME = sys.argv[sys.argv.index("--theme") + 1] if "--theme" in sys.argv else "biphase"
 h = lambda x, a=1.0: [round(int(x[i:i + 2], 16) / 255, 3) for i in (1, 3, 5)] + [a]
-if THEME == "classic":
+if THEME == "biphase":
+    # Default since 2026-12-03: the 1975 Bi-Phase look with depth. Blue enamel face shaded top to bottom,
+    # brushed-silver rack ears, raised section plates (drop shadow, top highlight, white outline),
+    # charcoal switch blocks, lever colours for "on" (light blue A, cream B, white shared). All opaque.
+    FACE_DARK, FACE_LITE, CASE = h("#2c4290"), h("#4664c8"), h("#c9cacc")
+    SECTION, SECTION_LINE = h("#3954b0"), h("#eef0f4")
+    SECTION_TOP, SECTION_SHADOW, SECTION_HI = h("#4462c2"), h("#1a2858"), h("#7f96dc")
+    INK, INK2, CTRL, CTRL_LINE = h("#ffffff"), h("#dfe6f5"), h("#232427"), h("#9aa3b5")
+    ACC_A, ACC_B, ACC_N = h("#a8cae8"), h("#e6dcc0"), h("#eef0f2")
+    ON_N = ACC_N
+    ON_N_INK = h("#151618")
+    ON_INK = h("#151618")
+    SILVER_HI, SILVER_LO = h("#e4e5e7"), h("#9c9ea3")
+elif THEME == "classic":
     FACE_DARK, FACE_LITE, CASE = h("#3750a9"), h("#3d58b2"), h("#c9cacc")
     SECTION, SECTION_LINE = h("#33499c"), h("#f4f4f1")
     INK, INK2, CTRL, CTRL_LINE = h("#f4f4f1"), h("#dfe6f5"), h("#2f3134"), h("#f4f4f1")
@@ -144,7 +157,7 @@ else:
     ON_N = h("#4059b5")    # neutral switch "on" fill: lifted panel blue
     ON_N_INK = h("#f4eddd")
     ON_INK = h("#101735")
-TRACK = h("#3a3d43") if THEME == "classic" else h("#18224f")   # unlit part of dial arcs
+TRACK = h("#3a3d43") if THEME == "classic" else (h("#1b1c1f") if THEME == "biphase" else h("#18224f"))   # unlit part of dial arcs
 # Hardware panel (default theme): native gradient face and section frames drawn by Max, plus
 # image knobs under the transparent live.dial graphics. Images
 # (tp76_*.png, 1x and @2x) are rendered by src/render_panel.py next to the devices.
@@ -275,7 +288,7 @@ def fill(c):
 
 
 def face_fill():
-    """hero faceplate: FACE_LITE at the top fading to FACE_DARK (classic: flat)."""
+    """faceplate: FACE_LITE at the top fading to FACE_DARK (classic: flat)."""
     if THEME == "classic":
         return fill(FACE_DARK)
     return {"type": "gradient", "color": FACE_DARK, "color1": FACE_LITE, "color2": FACE_DARK,
@@ -294,8 +307,43 @@ def label(x, y, w, text, size=8.5, just=0, color=None, bold=False):
                            fontname=FONT_B if bold else FONT, justification=just))
 
 
+def grad_rect(x, y, w, h_, top, bottom, r=0, border=None):
+    kw = dict(bgcolor=bottom, rounded=r, bgfillcolor={"type": "gradient", "color": bottom, "color1": top,
+              "color2": bottom, "angle": 270.0, "proportion": 0.5, "autogradient": 0})
+    if border:
+        kw.update(border=1, bordercolor=border)
+    return deco(ui.panel(nid("p"), [x, y, w, h_], **kw))
+
+
+# Live draws every live.dial at one fixed size, whatever its rectangle: the arc (about 26 px across) is
+# centred horizontally, about 29.5 px below the top of the rectangle (measured on the owner's Live 12
+# screenshots of 3 Dec 2026: 46x48 and 74x70 dials alike). A black Bi-Phase knob cap sits inside that arc.
+DIAL_CY, CAP_D = 29.5, 16
+
+
+def knob_cap(x, y, w):
+    if THEME != "biphase":
+        return
+    cx, cy, r = x + w / 2, y + DIAL_CY, CAP_D / 2
+    rect(cx - r + 1, cy - r + 2, CAP_D, CAP_D, SECTION_SHADOW, r=CAP_D)                     # drop shadow
+    grad_rect(cx - r, cy - r, CAP_D, CAP_D, h("#4a4c52"), h("#0d0d0f"), r=CAP_D, border=h("#8a8d94"))
+
+
+def rack_ears(width):
+    """brushed-silver rack ears with a dark seam, plus a thin top highlight and bottom shadow on the face"""
+    for x0 in (0, width - 5):
+        grad_rect(x0, 0, 5, H, SILVER_HI, SILVER_LO)
+    rect(4, 0, 1, H, SECTION_SHADOW); rect(width - 5, 0, 1, H, SECTION_SHADOW)
+    rect(5, 0, width - 10, 1, SECTION_HI); rect(5, H - 1, width - 10, 1, SECTION_SHADOW)
+
+
 def section(x, w, title, acc):
-    rect(x, TOP, w, BOT - TOP, SECTION, r=6, border=SECTION_LINE)
+    if THEME == "biphase":   # raised plate: shadow, shaded fill with white outline, top highlight
+        rect(x + 2, TOP + 3, w, BOT - TOP, SECTION_SHADOW, r=6)
+        grad_rect(x, TOP, w, BOT - TOP, SECTION_TOP, SECTION, r=6, border=SECTION_LINE)
+        rect(x + 6, TOP + 2, w - 12, 1, SECTION_HI)
+    else:
+        rect(x, TOP, w, BOT - TOP, SECTION, r=6, border=SECTION_LINE)
     rect(x + 8, TOP + 7, 3, 11, acc, r=1)
     label(x + 15, TOP + 5, w - 20, title, size=10, color=INK, bold=True)
 
@@ -329,6 +377,7 @@ def dial(x, y, var, short, mn, mx, init, unit, param, scale=None, exp=1.0, w=46,
                     fontname=FONT, fontsize=9.0, annotation=tip, annotation_name=var))
     if HW:
         image_under(d, x, y, w, h, mn, mx, exp, var)
+    knob_cap(x, y, w)
     to_gen(d, param, scale)
     return d
 
@@ -388,6 +437,8 @@ def led(x, y, gen_outlet, acc):
 TOP, BOT = 24, 165
 add(ui.panel("bg_face", [0, 0, W, H], bgcolor=FACE_DARK, bgfillcolor=face_fill()))
 boxes[-1]["box"]["background"] = 1
+if THEME == "biphase":
+    rack_ears(W)
 # header strip
 label(10, 4, 140, "TWIN PHASOR 76", size=11, color=INK, bold=True)
 label(128, 5, 300, "ECHOLIVITY  ·  DUAL OPTICAL PHASER", size=8.5)
@@ -411,9 +462,9 @@ tab(x + 58, 74, 62, 15, "Gen1 Rate Src", "G1 Src", ["MAN", "PED"], 0, "g1_src",
 
 # PHASOR A
 x = XA
-dial(x + 8, 44, "A Depth", "A Depth", 0, 100, 80, 5, "a_depth", scale=0.01, w=74, h=70, acc=ACC_A,
+dial(x + 8, 54, "A Depth", "A Depth", 0, 100, 80, 5, "a_depth", scale=0.01, w=74, h=56, acc=ACC_A,
      tip="How far the sweep moves Phasor A's notches.")
-dial(x + 86, 44, "A Feedback", "A Fdbk", 0, 100, 35, 5, "a_fb", scale=0.01, w=74, h=70, acc=ACC_A,
+dial(x + 86, 54, "A Feedback", "A Fdbk", 0, 100, 35, 5, "a_fb", scale=0.01, w=74, h=56, acc=ACC_A,
      tip="Resonance between the notches. Adds level at high settings.")
 label(x + 10, 118, 80, "SWEEP")
 tab(x + 8, 132, 152, 17, "A Sweep", "A Sweep", ["GEN 1", "PED", "ENV"], 0, "a_sweep", acc=ACC_A,
@@ -424,9 +475,9 @@ led(x + 103, TOP + 7, 4, ACC_A)
 
 # PHASOR B
 x = XB
-dial(x + 8, 44, "B Depth", "B Depth", 0, 100, 80, 5, "b_depth", scale=0.01, w=68, h=70, acc=ACC_B,
+dial(x + 8, 54, "B Depth", "B Depth", 0, 100, 80, 5, "b_depth", scale=0.01, w=68, h=56, acc=ACC_B,
      tip="How far the sweep moves Phasor B's notches.")
-dial(x + 76, 44, "B Feedback", "B Fdbk", 0, 100, 35, 5, "b_fb", scale=0.01, w=68, h=70, acc=ACC_B,
+dial(x + 76, 54, "B Feedback", "B Fdbk", 0, 100, 35, 5, "b_fb", scale=0.01, w=68, h=56, acc=ACC_B,
      tip="Resonance between the notches. Two phasors in series add up to about +25 dB at full feedback.")
 label(x + 150, 43, 92, "SWEEP SYNC")
 tab(x + 150, 56, 94, 15, "B Sync", "B Sync", ["NORM", "REV", "QUAD"], 0, "b_sync", acc=ACC_B,
@@ -463,9 +514,9 @@ rect(x + 176, 44, 1, 112, SECTION_LINE)
 label(x + 134, 43, 40, "PEDAL", bold=True)
 dial(x + 130, 55, "Pedal", "Pedal", 0, 100, 50, 5, "pedal", scale=0.01, w=44, h=48,
      tip="Manual sweep position (or Gen 1 speed when Rate Src = PED). Map it to an expression pedal.")
-label(x + 132, 108, 44, "map to", size=8)
-label(x + 132, 120, 44, "expr.", size=8)
-label(x + 132, 132, 44, "pedal", size=8)
+label(x + 132, 114, 44, "map to", size=8)
+label(x + 132, 125, 44, "expr.", size=8)
+label(x + 132, 136, 44, "pedal", size=8)
 
 # OUTPUT / ROUTING
 x = XO
@@ -516,13 +567,13 @@ for i, (short, longn, param, init, tip) in enumerate(quirks):
         tip=tip + " Active in VINTAGE.")
 label(x + 8, 89, 40, "HUM Hz", size=8)
 tab(x + 50, 87, 60, 14, "Hum Freq", "Hum Hz", ["50", "60"], 0, "hum_hz", tip="Mains frequency for HUM.")
-label(x + 8, 107, 120, "MODERN RANGE", size=8)
-dial(x + 6, 117, "Modern Lo", "Mod Lo", 20, 2000, 150, 3, "mod_lo", exp=3.0, w=44, h=44,
+label(x + 104, 106, 88, "MODERN RANGE", size=8)
+dial(x + 6, 103, "Modern Lo", "Mod Lo", 20, 2000, 150, 3, "mod_lo", exp=3.0, w=44, h=56,
      tip="MODERN mode: lowest corner frequency of the sweep.")
-dial(x + 52, 117, "Modern Hi", "Mod Hi", 500, 18000, 9000, 3, "mod_hi", exp=3.0, w=44, h=44,
+dial(x + 52, 103, "Modern Hi", "Mod Hi", 500, 18000, 9000, 3, "mod_hi", exp=3.0, w=44, h=56,
      tip="MODERN mode: highest corner frequency of the sweep.")
-label(x + 104, 118, 88, "Lit quirks act", size=8)
-label(x + 104, 130, 88, "in VINTAGE only", size=8)
+label(x + 104, 128, 88, "Lit quirks act", size=8)
+label(x + 104, 140, 88, "in VINTAGE only", size=8)
 
 # ---- live routing readout in the header: one line per B Input setting, only the active one shown ----
 label(640, 5, 50, "SIGNAL", size=8, bold=True)
@@ -624,6 +675,8 @@ boxes, lines = [], []
 _py[0] = 500
 RW = 200
 deco(ui.panel("bg_face", [0, 0, RW, H], bgcolor=FACE_DARK, bgfillcolor=face_fill()))
+if THEME == "biphase":
+    rack_ears(RW)
 if HW:
     CUR[0] = RSPEC
 label(10, 4, 180, "TWIN PHASOR RETURN", size=11, color=INK, bold=True)
@@ -650,6 +703,7 @@ lv = add(ui.dial("rlvl", "Return Level", [14, 64, 52, 54], min_val=-70, max_val=
                  unitstyle=4, **DIAL_STYLE))
 if HW:
     image_under(lv, 14, 64, 52, 54, -70, 12, 1.0, "Return Level")
+knob_cap(14, 64, 52)
 th = add(ui.live_text("rthru", "Track Thru", [76, 82, 108, 18], text_off="TRACK INPUT OFF", text_on="TRACK INPUT ON",
                       shortname="Thru", bgcolor=BLACK, bgoncolor=SILVER, textcolor=LEGEND, textoncolor=BLACK,
                       activebgcolor=BLACK, activebgoncolor=SILVER, activetextcolor=LEGEND, activetextoncolor=BLACK,
