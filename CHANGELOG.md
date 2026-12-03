@@ -1,6 +1,11 @@
 # Changelog: Twin Phasor 76
 
-## Bi-Phase look with depth (2026-12-03, untested in Live)
+## Panel decoration finally visible in Live (2026-12-03, checked in Live 12 on the owner's PC)
+- Found by loading builds in the owner's Live 12: an object earlier in the patcher's box list is drawn on top of later ones. The face came first, so every section plate, title, label, lamp and knob cap since the redesign was hidden behind it.
+- All decoration now sits in the background layer, after every control, in reverse build order (face last). Checked in Live: sections, titles, labels, lamps and black knob caps show, centred in the dial rings, and every control stays on top. Test B19 checks the order.
+- Gradient fills drew as empty in Live, so every plate is a solid colour.
+
+## Bi-Phase look with depth (2026-12-03)
 - New default theme `biphase` (owner's choice: vintage Bi-Phase): blue enamel face shaded top to bottom, brushed-silver rack ears, raised section plates (drop shadow, shaded fill, white outline, top highlight), charcoal switch blocks with lever colours when on (light blue A, cream B, white shared).
 - Black knob caps with a silver rim and drop shadow sit inside each dial's arc.
 - Layout re-fitted to how Live really draws dials: one fixed size (about 26 px arc, centred 29.5 px below the top of the control), measured on the owner's Live 12 screenshots. The dial rectangles are now 56 px tall, so values no longer run off the bottom (Mod Lo / Mod Hi) or collide with labels (Pedal); MODERN RANGE moved to the right-hand column. `tests/preview_layout.py` now draws dials the same way, and draws gradients.

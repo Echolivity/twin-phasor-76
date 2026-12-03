@@ -56,7 +56,9 @@ def text_c(cx, y, s, fill, f):
     d.text((cx - w / 2, y), s, fill=fill, font=f)
 
 
-order = sorted(pres, key=lambda b: 0 if b.get("background") else 1)
+# Live's stacking (owner's PC, 3 Dec 2026): background layer under foreground, and within a layer an
+# object earlier in the box list is drawn on top, so paint each layer from the end of the list backwards.
+order = sorted(pres[::-1], key=lambda b: 0 if b.get("background") else 1)
 for b in order:
     x, y, w, h = [v * S for v in b["presentation_rect"]]
     mc = b["maxclass"]

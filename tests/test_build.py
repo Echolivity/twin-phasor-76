@@ -266,14 +266,19 @@ for name, P in devs.items():
     rec("B18", f"{name}: native dials in the panel colours, every name and value shown, no image knobs",
         not issues, "; ".join(issues[:6]) or "ok")
 
-# --- B19 clicks reach the controls: every decorative layer ignores the mouse --------------------------------
+# --- B19 Live stacking (observed 3 Dec 2026: earlier in the box list = drawn on top) -------------------------
+# every decorative object sits in the background layer, after every control in the list, face last
 for name, P in devs.items():
-    deco = [b["box"] for b in P["boxes"] if b["box"].get("presentation")
-            and b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment")]
-    # background layer: behind every control, attributes as in the Live-tested 28 Nov build (no ignoreclick);
-    # anything decorative in the foreground must ignore the mouse
-    bad = [f'{b["maxclass"]} {b["id"]}' for b in deco if (b.get("ignoreclick") == 1) == bool(b.get("background"))]
-    rec("B19", f"{name}: {len(deco)} decorative objects: background ones as Live-tested, foreground ones ignore clicks",
+    bx = [b["box"] for b in P["boxes"]]
+    deco_i = [i for i, b in enumerate(bx) if b.get("presentation") and b["maxclass"] in ("fpic", "panel", "live.comment", "comment")]
+    ctl_i = [i for i, b in enumerate(bx) if b.get("presentation") and b["maxclass"].startswith(("live.", "umenu")) and b["maxclass"] != "live.comment"]
+    bad = [bx[i]["id"] for i in deco_i if not bx[i].get("background")]
+    if deco_i and ctl_i and min(deco_i) < max(ctl_i):
+        bad.append("decoration listed before a control")
+    last = bx[deco_i[-1]] if deco_i else {}
+    if last.get("presentation_rect", [1])[:2] != [0, 0]:
+        bad.append("face is not last")
+    rec("B19", f"{name}: {len(deco_i)} decorative objects in the background, listed after all controls, face last",
         not bad, ", ".join(bad[:6]) or "ok")
 
 failed = [r for r in results if r["status"] == "FAIL"]

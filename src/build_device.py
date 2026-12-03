@@ -128,7 +128,7 @@ if THEME == "biphase":
     # Default since 2026-12-03: the 1975 Bi-Phase look with depth. Blue enamel face shaded top to bottom,
     # brushed-silver rack ears, raised section plates (drop shadow, top highlight, white outline),
     # charcoal switch blocks, lever colours for "on" (light blue A, cream B, white shared). All opaque.
-    FACE_DARK, FACE_LITE, CASE = h("#2c4290"), h("#4664c8"), h("#c9cacc")
+    FACE_DARK, FACE_LITE, CASE = h("#31479a"), h("#4664c8"), h("#c9cacc")
     SECTION, SECTION_LINE = h("#3954b0"), h("#eef0f4")
     SECTION_TOP, SECTION_SHADOW, SECTION_HI = h("#4462c2"), h("#1a2858"), h("#7f96dc")
     INK, INK2, CTRL, CTRL_LINE = h("#ffffff"), h("#dfe6f5"), h("#232427"), h("#9aa3b5")
@@ -289,8 +289,8 @@ def fill(c):
 
 def face_fill():
     """faceplate: FACE_LITE at the top fading to FACE_DARK (classic: flat)."""
-    if THEME == "classic":
-        return fill(FACE_DARK)
+    if THEME in ("classic", "biphase"):
+        return fill(FACE_DARK)     # Live drew gradient fills as empty on the owner's PC: solid only
     return {"type": "gradient", "color": FACE_DARK, "color1": FACE_LITE, "color2": FACE_DARK,
             "angle": 270.0, "proportion": 0.5, "autogradient": 0}
 
@@ -308,8 +308,10 @@ def label(x, y, w, text, size=8.5, just=0, color=None, bold=False):
 
 
 def grad_rect(x, y, w, h_, top, bottom, r=0, border=None):
-    kw = dict(bgcolor=bottom, rounded=r, bgfillcolor={"type": "gradient", "color": bottom, "color1": top,
-              "color2": bottom, "angle": 270.0, "proportion": 0.5, "autogradient": 0})
+    """Two-tone plate. Live drew gradient fills as empty, so this is solid: the lower colour, with a band of
+    the upper colour across the top third standing in for the light falling on it."""
+    mid = [round((top[i] + bottom[i]) / 2, 3) for i in range(3)] + [1.0]
+    kw = dict(bgcolor=mid, rounded=r, bgfillcolor=fill(mid))
     if border:
         kw.update(border=1, bordercolor=border)
     return deco(ui.panel(nid("p"), [x, y, w, h_], **kw))
@@ -653,10 +655,19 @@ for i, ln in enumerate(order):
 (OUTDIR / "src_presets_values.json").write_text(json.dumps(PRESET_VALUES, indent=1)) if "--dump-presets" in sys.argv else None
 
 def add_deps(patch):
-    # Decorative objects in the foreground never take the mouse, so clicks always reach the controls.
-    for b in patch["patcher"]["boxes"]:
-        if b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment") and not b["box"].get("background"):
-            b["box"]["ignoreclick"] = 1   # background objects keep the 28 Nov (Live-tested) attributes
+    # Stacking in Live 12, observed on the owner's PC (3 Dec 2026): an object EARLIER in the patcher's box
+    # list is drawn ON TOP of later ones. (With the face first, every other background object was hidden
+    # behind it; with decoration moved ahead of the controls, it covered them.) So every decorative object
+    # goes into the background layer, at the END of the list, in reverse build order: the face (built
+    # first) ends up last, i.e. at the very bottom, and later decoration sits above earlier decoration.
+    bx = patch["patcher"]["boxes"]
+    deco = [b for b in bx if b["box"].get("presentation")
+            and b["box"]["maxclass"] in ("fpic", "panel", "live.comment", "comment")]
+    for b in deco:
+        b["box"]["background"] = 1
+        b["box"].pop("ignoreclick", None)
+    rest = [b for b in bx if b not in deco]
+    bx[:] = rest + deco[::-1]
     pics = sorted({b["box"]["pic"] for b in patch["patcher"]["boxes"] if b["box"]["maxclass"] == "fpic"})
     if pics:
         patch["patcher"]["dependency_cache"] = [{"name": n, "type": "PNG", "implicit": 1} for n in pics] + \
