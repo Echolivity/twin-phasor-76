@@ -24,7 +24,7 @@ It brings the character of that classic machine into Max for Live, while keeping
 
 > **v0.9.0-beta · Conditional**
 >
-> Owner-tested in Ableton Live 12 on 28 November 2026: the redesigned panel, the Starting points menu, recall of sets saved with the older build, and LFO mapping all work. Offline build and DSP tests pass. The remaining checks (switching and automation smoothness, device presets, CPU, Push, the separate-channel null test) are tracked in [`docs/OWNER_TESTS.md`](docs/OWNER_TESTS.md).
+> Owner-tested in Ableton Live 12 on 28 November 2026: the redesigned panel, the Starting points menu, recall of sets saved with the older build, and LFO mapping all work. Offline build and DSP tests pass. All owner checks in [`docs/OWNER_TESTS.md`](docs/OWNER_TESTS.md) passed by 3 December 2026, including switching and automation smoothness, MIDI mapping, device presets, CPU, Push and the separate-channel null test.
 
 ## At a glance
 
