@@ -516,9 +516,9 @@ rect(x + 176, 44, 1, 112, SECTION_LINE)
 label(x + 134, 43, 40, "PEDAL", bold=True)
 dial(x + 130, 55, "Pedal", "Pedal", 0, 100, 50, 5, "pedal", scale=0.01, w=44, h=48,
      tip="Manual sweep position (or Gen 1 speed when Rate Src = PED). Map it to an expression pedal.")
-label(x + 132, 114, 44, "map to", size=8)
-label(x + 132, 125, 44, "expr.", size=8)
-label(x + 132, 136, 44, "pedal", size=8)
+label(x + 132, 118, 44, "map to", size=8)
+label(x + 132, 129, 44, "expr.", size=8)
+label(x + 132, 140, 44, "pedal", size=8)
 
 # OUTPUT / ROUTING
 x = XO
@@ -570,9 +570,9 @@ for i, (short, longn, param, init, tip) in enumerate(quirks):
 label(x + 8, 89, 40, "HUM Hz", size=8)
 tab(x + 50, 87, 60, 14, "Hum Freq", "Hum Hz", ["50", "60"], 0, "hum_hz", tip="Mains frequency for HUM.")
 label(x + 104, 106, 88, "MODERN RANGE", size=8)
-dial(x + 6, 103, "Modern Lo", "Mod Lo", 20, 2000, 150, 3, "mod_lo", exp=3.0, w=44, h=56,
+dial(x + 6, 106, "Modern Lo", "Mod Lo", 20, 2000, 150, 3, "mod_lo", exp=3.0, w=44, h=56,
      tip="MODERN mode: lowest corner frequency of the sweep.")
-dial(x + 52, 103, "Modern Hi", "Mod Hi", 500, 18000, 9000, 3, "mod_hi", exp=3.0, w=44, h=56,
+dial(x + 52, 106, "Modern Hi", "Mod Hi", 500, 18000, 9000, 3, "mod_hi", exp=3.0, w=44, h=56,
      tip="MODERN mode: highest corner frequency of the sweep.")
 label(x + 104, 128, 88, "Lit quirks act", size=8)
 label(x + 104, 140, 88, "in VINTAGE only", size=8)
